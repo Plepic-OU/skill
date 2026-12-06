@@ -1,48 +1,49 @@
-.app {
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-}
-
+/* The colophon: an ink rule across the type area closes the book; the links
+   left, the imprint right. On phones it is the only way back to the main site.
+   After the closing chapter's recessed ground it sits flush, as on plepic.com. */
 .footer {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: var(--space-2xl) var(--space-xl);
-  color: var(--text-3);
-  font-size: 0.78rem;
-  border-top: 1px solid var(--border);
+  margin: 4.5rem var(--pm) 0;
+  padding: 1.75rem 0 2rem;
+  border-top: var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-xl);
 }
 
-/* Real navigation, so it is upright rather than the italic credit line this
-   used to be. On phones it is the only way back to the main site. */
+aside + .footer {
+  margin-top: 0;
+}
+
 .footerNav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm) var(--space-lg);
-  margin-bottom: var(--space-md);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
+  column-gap: var(--space-lg);
 }
 .footerNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
   color: var(--text-2);
   text-decoration: none;
-  /* Comfortable tap target without stretching the row's visual rhythm. */
-  padding: 0.35rem 0;
   transition: color var(--transition-fast);
 }
 .footerNav a:hover {
-  color: var(--green-brand);
-}
-.footerNav a:focus-visible {
-  outline: 2px solid var(--green-brand);
-  outline-offset: 2px;
-  border-radius: 3px;
+  color: var(--text);
 }
 
 .footerNote {
-  font-style: italic;
   margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.footerNote a {
+  color: var(--green-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

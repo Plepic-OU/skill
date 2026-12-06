@@ -1,37 +1,62 @@
+/* The stakes on a read-only result: the label in the margin column, the zone
+   and its line in the text column, under one ink rule. */
 .stakesBadge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-lg);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-  max-width: 540px;
-  margin: 0 auto;
-  text-align: center;
-  flex-wrap: wrap;
+  position: relative;
+  margin: 2.5rem 0 0;
+  padding: 1rem var(--pm) 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.stakesBadge::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--pm) auto;
+  border-top: var(--rule);
+}
+.stakesBadge > * {
+  grid-column: 1 / -1;
 }
 
 .stakesBadgeTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.stakesBody {
+  max-width: 46rem;
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 
 .stakesDot {
-  width: 10px;
-  height: 10px;
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.5rem;
   border-radius: 50%;
-  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--green-dark);
 }
 
 .stakesLabel {
+  font-family: var(--font-display);
   font-weight: 700;
-  color: var(--ink);
+  color: var(--text);
 }
 
-.stakesDesc {
-  color: var(--ink-muted);
+@media (min-width: 1024px) {
+  .stakesBadgeTitle {
+    grid-column: 1 / 4;
+  }
+  .stakesBody {
+    grid-column: 4 / -1;
+    margin: 0;
+  }
 }

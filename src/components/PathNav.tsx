@@ -70,7 +70,6 @@ export default function PathNav({ state }: PathNavProps) {
                 onClick={() => handleTileClick(id)}
                 aria-current={isActive ? 'location' : undefined}
               >
-                <span className={styles.dot} aria-hidden="true" />
                 <span className={styles.name}>{axis.name}</span>
                 <span className={styles.level}>
                   {state[id]}/{levelMax}

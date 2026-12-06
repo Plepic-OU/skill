@@ -11,27 +11,9 @@ interface SafetyZoneSelectorProps {
   disabled?: boolean
 }
 
-function getZoneStyle(
-  isActive: boolean,
-  zone: { color: string; activeText: string },
-): React.CSSProperties {
-  // Active pill fills with the zone colour (the Sandbox→Impossible green
-  // progression: light → vivid → brand → dark), with an explicit activeText
-  // paired to each for WCAG AA. Inactive pills keep Plepic's near-black text
-  // on a white surface, carrying their identity via the zone-coloured border.
-  return {
-    '--zone-color': zone.color,
-    borderColor: zone.color,
-    color: isActive ? zone.activeText : 'var(--text)',
-    background: isActive ? zone.color : 'var(--surface)',
-    boxShadow: isActive ? `0 3px 12px ${zone.color}4d` : 'none',
-    fontWeight: isActive ? 700 : 600,
-  } as React.CSSProperties
-}
-
-// One compact row above the paths: the stakes are the context an answer is
-// given in, so they come first, but they must not push the tree out of the
-// first viewport. Desktop keeps label and pills on one line.
+// The stakes are the context an answer is given in, so they come first, but
+// they must not push the tree out of the first viewport. Desktop hangs the
+// label and the question in the margin column beside the choices.
 export default function SafetyZoneSelector({
   selected,
   onSelect,
@@ -52,10 +34,10 @@ export default function SafetyZoneSelector({
 
   return (
     <section className={styles.stakes} aria-labelledby="stakes-heading">
+      <span id="stakes-heading" className={styles.heading}>
+        Stakes
+      </span>
       <p className={styles.label}>
-        <span id="stakes-heading" className={styles.heading}>
-          Stakes
-        </span>
         First, how costly is a mistake in the work you are rating yourself on?
       </p>
       <div className={styles.options} role="radiogroup" aria-label="Stakes selection">
@@ -75,7 +57,6 @@ export default function SafetyZoneSelector({
               onClick={() => onSelect(id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               disabled={disabled}
-              style={getZoneStyle(isActive, zone)}
             >
               <span className={`material-symbols-rounded ${styles.btnIcon}`} aria-hidden="true">
                 {zone.icon}

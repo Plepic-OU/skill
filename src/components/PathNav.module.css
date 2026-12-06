@@ -1,32 +1,30 @@
 /*
- * PathNav — persistent nav for the three skill paths.
- * Sticky below the Header (56px) so the tiles stay within reach while the
- * user is deep inside a path. Each tile links to its axis section; the
- * active tile follows scroll via IntersectionObserver in the component.
+ * PathNav: the three paths as a running tab strip, sticky below the 56px
+ * header on phones. The path in view is ink and underlined, so the state
+ * is not carried by colour alone.
  */
 
 .nav {
   position: sticky;
   top: 56px;
   z-index: 50;
-  padding: 0.5rem var(--space-md);
-  /* The stakes row now fills the top of the first screen, so the first path
-     card follows the nav closely instead of waiting below the fold. */
-  margin-bottom: var(--space-lg);
-  background: color-mix(in srgb, var(--parchment) 94%, transparent);
+  margin-top: 1rem;
+  padding: 0 var(--pm);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid color-mix(in srgb, var(--parchment-edge) 75%, transparent);
-  box-shadow: 0 1px 6px rgba(80, 50, 10, 0.04);
+}
+.nav::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--pm) 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .tiles {
   list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 620px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
 }
 
 .tileItem {
@@ -37,82 +35,37 @@
 .tile {
   flex: 1;
   min-width: 0;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.6rem;
-  border: 1.5px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
+  gap: 0.4rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
   color: var(--text-2);
-  /* --tile-color maps to the same green-scale the QuestPath cards use:
-     Autonomy brand, Parallelism vivid, Skill Usage dark. Hover / active
-     rules below can still override to brand-green uniformly. */
-  --tile-color: var(--green-brand);
-  transition:
-    background var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast);
-}
-.tile[data-axis='autonomy'] {
-  --tile-color: var(--green-brand);
-}
-.tile[data-axis='parallelExecution'] {
-  --tile-color: var(--green-vivid);
-}
-.tile[data-axis='skillUsage'] {
-  --tile-color: var(--green-dark);
+  cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
-.tile:focus-visible {
-  outline: 2px solid var(--green-brand);
-  outline-offset: 2px;
-}
-
-/* Hover tint only on hover-capable devices — avoids sticky :hover on touch.
-   Hovering any tile promotes its --tile-color to the brand green, so the
-   single tile the user is interacting with lights up against the other two. */
 @media (hover: hover) {
   .tile:hover {
-    --tile-color: var(--green-brand);
-    background: color-mix(in srgb, var(--tile-color) 8%, transparent);
-    color: var(--ink);
+    color: var(--text);
   }
 }
 
-/* The active tile — whichever path is currently in view on mobile — also
-   swaps to brand green so "active" always reads as Plepic green, not the
-   quiet neutral that the non-active tiles inherit from axis.color. */
 .tileActive {
-  --tile-color: var(--green-brand);
-  background: color-mix(in srgb, var(--tile-color) 20%, var(--surface));
-  border-color: color-mix(in srgb, var(--tile-color) 70%, transparent);
-  color: var(--ink);
-  font-weight: 700;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--tile-color) 30%, transparent),
-    0 2px 6px color-mix(in srgb, var(--tile-color) 18%, transparent);
+  color: var(--text);
 }
 .tileActive .name {
-  color: color-mix(in srgb, var(--tile-color) 85%, var(--ink));
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--tile-color);
-  flex-shrink: 0;
-  box-shadow: 0 0 4px color-mix(in srgb, var(--tile-color) 50%, transparent);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
 }
 
 .name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.005em;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -120,41 +73,17 @@
 }
 
 .level {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--tile-color) 80%, var(--ink));
-  padding: 0.05rem 0.35rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tile-color) 14%, transparent);
   flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
 }
 
+/* Narrow phones: the paths carry their own level, so the strip drops it. */
 @media (max-width: 560px) {
-  .nav {
-    padding: 0.4rem var(--space-sm);
-  }
-  .tiles {
-    gap: 0.3rem;
-  }
-  .tile {
-    padding: 0.35rem 0.45rem;
-    font-size: 0.85rem;
-    gap: 0.3rem;
-    justify-content: center;
-  }
-  .name {
-    font-size: 0.88rem;
-  }
-  /* Drop the level pill on mobile — the ribbon banner inside each path
-     repeats this info. Removing it frees ~40px so the full axis name fits. */
   .level {
     display: none;
   }
 }
-
-/* Desktop doesn't render PathNav at all — the component returns null above
-   820px so the tile text doesn't shadow the QuestPath ribbon text in
-   getByText queries. */

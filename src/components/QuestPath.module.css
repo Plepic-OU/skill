@@ -1,123 +1,44 @@
 /*
- * QuestPath card — one per axis. White surface, subtle border. Only ONE
- * card is "active" at any moment; the other two sit quiet so the user's
- * attention lands where the focus actually is.
- *
- * Default active: the first card (Autonomy) — drawing the eye to the
- * left-to-right starting point.
- * On hover or focus-within any card: that card becomes active, and the
- * default-first card drops back to muted so we never have two greens at
- * once. Implemented purely in CSS via :first-child + :has() so no
- * additional React state is needed.
- *
- * Card titles (h2) stay --green-brand regardless of state — they are the
- * permanent identity of each path, not a state signal.
- *
- * --node-color stays uniform at --green-brand so the claimed-node seals
- * across all three paths share one "claim" tone.
+ * A path is a chapter: an ink rule, a roman numeral beside its title, then its
+ * six levels as a ruled ledger. A rail runs through the level seals; each
+ * connector draws the segment above its seal, and each level the segment
+ * below its seal, coloured by the connector that follows it.
  */
 
 .questPath {
-  /* ── Skin variables — flipped atomically when active ── */
-  --stripe: var(--border);
-  --card-bg: var(--surface);
-  --card-shadow: none;
-  --icon-color: var(--text-3);
-  /* --node-color drives every coloured element inside the card (claim
-     seals, frontier "UP NEXT" ribbon, vine connectors). When the card is
-     muted it collapses to a warm neutral so the whole card reads quiet;
-     the active state promotes it to --green-brand. */
-  --node-color: var(--text-3);
-  /* --node-anim gates the infinite breathing / pulsing animations on
-     frontier nodes (SkillNode reads it via animation-play-state). Muted
-     cards hold still; the active card breathes. */
-  --node-anim: paused;
+  /* Shared with SkillNode.module.css: the seal's size and the row padding
+     above it place the rail. */
+  --seal: 2.25rem;
+  --seal-gap: 0.85rem;
+  --row-pad: 0.9rem;
 
-  /* Card shell — mirrors public-web .panel shape (surface, border, radius
-     16, padding xl). Left border is 4px wide always; only its colour
-     tracks the active state. */
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--stripe);
-  border-radius: 16px;
-  padding: var(--space-xl);
+  counter-increment: path;
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
   scroll-margin-top: 120px;
-  box-shadow: var(--card-shadow);
-
-  transition:
-    background var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
 }
 
-/* ── Per-axis stripe colour (only applied when the card is active) ── */
-.questPath[data-quest-path='autonomy'] {
-  --axis-stripe: var(--green-brand);
-}
-.questPath[data-quest-path='parallelExecution'] {
-  --axis-stripe: var(--green-vivid);
-}
-.questPath[data-quest-path='skillUsage'] {
-  --axis-stripe: var(--green-dark);
-}
-
-/* ── Active skin — applied by :first-child default + :hover/:focus-within ── */
-.questPath:first-child,
-.questPath:hover,
-.questPath:focus-within {
-  --stripe: var(--axis-stripe, var(--green-brand));
-  --card-bg: var(--green-surface);
-  --card-shadow: 0 4px 16px rgba(19, 123, 48, 0.08);
-  --icon-color: var(--axis-stripe, var(--green-brand));
-  --node-color: var(--green-brand);
-  --node-anim: running;
-}
-
-/* ── Revert first-child to muted when another card is the real active ──
-   When the grid contains a hovered/focused sibling that isn't the first
-   card, the first card releases its default-active styling. :has() is the
-   piece that makes the whole "one at a time" rule CSS-only. */
-:global(#questMap):has(.questPath:nth-child(n + 2):hover)
-  .questPath:first-child:not(:hover):not(:focus-within),
-:global(#questMap):has(.questPath:nth-child(n + 2):focus-within)
-  .questPath:first-child:not(:hover):not(:focus-within) {
-  --stripe: var(--border);
-  --card-bg: var(--surface);
-  --card-shadow: none;
-  --icon-color: var(--text-3);
-  --node-color: var(--text-3);
-  --node-anim: paused;
-}
-
-/* ── Path header: icon · title/subtitle · level badge ── */
+/* The numeral column is as wide as the seal and its gap, so the title stands
+   over the level names; the level sits on the title's line at the right. */
 .pathHeader {
+  position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  column-gap: var(--space-md);
+  grid-template-columns: calc(var(--seal) + var(--seal-gap)) minmax(0, 1fr);
   align-items: start;
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--border);
-  margin-bottom: var(--space-lg);
+  padding: 1.1rem 0 1.25rem;
+  border-top: var(--rule);
 }
-
-.pathIcon {
-  font-size: 1.85rem;
-  line-height: 1;
-  /* Tints green when the card is active (from --icon-color), fades to
-     --text-3 when muted. Title stays green-brand regardless. */
-  color: var(--icon-color, var(--text-3));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  transition: color var(--transition-base);
-}
-.pathIcon .material-symbols-rounded {
-  font-size: inherit;
+.pathHeader::before {
+  content: counter(path, upper-roman);
+  content: counter(path, upper-roman) / '';
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .pathTitleGroup {
@@ -125,162 +46,88 @@
 }
 
 .pathTitle {
+  margin: 0;
+  padding-right: 4.5rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: -0.005em;
-  line-height: 1.15;
-  color: var(--green-brand);
-  margin: 0 0 0.2rem 0;
+  font-size: clamp(1.35rem, 1.15rem + 0.5vw, 1.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
 .pathSubtitle {
-  font-size: clamp(0.88rem, 0.85rem + 0.2vw, 0.95rem);
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
   line-height: 1.45;
   color: var(--text-2);
-  margin: 0;
-  max-width: 260px;
+  text-wrap: pretty;
 }
 
-/* Level badge — matches public-web .badge.badge-default pattern (green
-   surface fill, green-dark text, green-light border, asymmetric radius). */
 .pathLevelBadge {
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.2rem 0.65rem;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
   line-height: normal;
-  background: var(--green-surface);
-  color: var(--green-dark);
-  border: 1px solid var(--green-light);
-  border-radius: 20px 4px 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  flex-shrink: 0;
 }
-.pathLevelLabel {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.62rem;
+.pathLevelValue {
+  font-weight: 700;
+  color: var(--text);
 }
 
-/* ── Node list + vine connectors ── */
+/* ── The ledger and its rail ── */
 .nodeList {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-  position: relative;
+  border-top: 1px solid var(--border);
 }
 
 .nodeWrapper {
   position: relative;
 }
 
-.trailConnector {
-  width: 100%;
-  height: 28px;
-  position: relative;
-  z-index: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.vineLine {
+/* The segment below a seal, down to the next level's row. */
+.nodeWrapper:has(+ .nodeWrapper)::after {
+  content: '';
   position: absolute;
-  width: 5px;
+  z-index: 0;
+  top: calc(var(--row-pad) + var(--seal));
+  bottom: 0;
+  left: calc(var(--seal) / 2 - 1px);
+  border-left: 2px solid var(--border);
+}
+.nodeWrapper:has(+ .nodeWrapper > .solid)::after {
+  border-left-color: var(--green-dark);
+}
+.nodeWrapper:has(+ .nodeWrapper > .dashed)::after {
+  border-left: 2px dashed var(--green-brand);
+}
+
+/* The segment above a seal. */
+.trailConnector {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: calc(var(--seal) / 2 - 1px);
+  height: var(--row-pad);
+}
+.vineLine {
   height: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 4px;
+  border-left: 2px solid var(--border);
 }
-
 .solid .vineLine {
-  background: var(--node-color);
-  opacity: 0.7;
+  border-left-color: var(--green-dark);
 }
-
 .dashed .vineLine {
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--node-color) 0px,
-    var(--node-color) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-  opacity: 0.55;
-}
-
-.faded .vineLine {
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--border) 0px,
-    var(--border) 4px,
-    transparent 4px,
-    transparent 10px
-  );
-  opacity: 0.7;
-}
-
-/* ── Responsive ── */
-@media (max-width: 819px) {
-  .questPath {
-    padding: var(--space-lg);
-  }
-  .pathTitle {
-    font-size: 1.15rem;
-  }
-  .pathIcon {
-    font-size: 1.6rem;
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-
-  /* Mobile has no hover; touch users can't drive the desktop :hover/:focus-
-     within rules. Kill the :first-child default so Autonomy isn't stuck-on,
-     then let `data-active-axis` on the parent (set by useActiveAxis based on
-     scroll position) flip whichever card the user is currently reading into
-     active. Specificity beats both :first-child and :focus-within. */
-  .questPath:first-child {
-    --stripe: var(--border);
-    --card-bg: var(--surface);
-    --card-shadow: none;
-    --icon-color: var(--text-3);
-    --node-color: var(--text-3);
-    --node-anim: paused;
-  }
-  :global(#questMap[data-active-axis='autonomy']) .questPath[data-quest-path='autonomy'],
-  :global(#questMap[data-active-axis='parallelExecution'])
-    .questPath[data-quest-path='parallelExecution'],
-  :global(#questMap[data-active-axis='skillUsage']) .questPath[data-quest-path='skillUsage'] {
-    --stripe: var(--axis-stripe, var(--green-brand));
-    --card-bg: var(--green-surface);
-    --card-shadow: 0 4px 16px rgba(19, 123, 48, 0.08);
-    --icon-color: var(--axis-stripe, var(--green-brand));
-    --node-color: var(--green-brand);
-    --node-anim: running;
-  }
-}
-
-@media (max-width: 480px) {
-  .pathHeader {
-    grid-template-columns: auto 1fr;
-    grid-template-rows: auto auto;
-    row-gap: 0.3rem;
-  }
-  /* Level badge drops to its own row under the title on narrow mobile. */
-  .pathLevelBadge {
-    grid-column: 2 / 3;
-    justify-self: end;
-    grid-row: 1 / 2;
-  }
-  .pathTitleGroup {
-    grid-column: 1 / 3;
-    grid-row: 2 / 3;
-  }
+  border-left: 2px dashed var(--green-brand);
 }

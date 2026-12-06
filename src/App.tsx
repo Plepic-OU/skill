@@ -11,7 +11,7 @@ export default function App() {
   usePageViewTracking()
 
   return (
-    <div className={styles.app}>
+    <div>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

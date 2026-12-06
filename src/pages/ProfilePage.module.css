@@ -1,33 +1,42 @@
+/* Loading, not-found and broken-link pages: a title page with one way on. */
 .visitorMessage {
-  text-align: center;
-  padding: var(--space-3xl) var(--space-xl);
+  padding: 3rem var(--pm) 5rem;
 }
 
 .visitorMessage h2 {
+  max-width: 17em;
+  margin: 0 0 1rem;
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--ink);
-  margin: 0 0 var(--space-sm);
+  font-size: var(--chapter-h);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .visitorMessage p {
-  color: var(--text-3);
-  font-size: 0.95rem;
-  margin: 0 0 var(--space-lg);
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 
 .ctaLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--green-brand);
+  font-size: 1rem;
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  border-radius: var(--rounded-md);
   text-decoration: none;
-  border: 1.5px solid var(--green-brand);
-  padding: 0.5rem 1.2rem;
-  border-radius: 10px;
-  transition: opacity var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 .ctaLink:hover {
-  opacity: 0.8;
+  background: var(--green-surface);
+  color: var(--text);
 }

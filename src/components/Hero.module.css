@@ -1,213 +1,106 @@
+/* The title page: the title at the book's title scale, set on the left page
+   margin, then its opening line. Kept short so the stakes and the three
+   paths still open in the first viewport. */
 .hero {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  /* Tight on purpose: the stakes row and the three path cards must share
-     the first viewport with this headline. */
-  padding: var(--space-xl) var(--space-xl) var(--space-sm);
-}
-
-/* On profile pages the crest carries the headline, so the hero title becomes
-   a smaller kicker — same words, drastically less visual weight. Profile
-   hero doesn't fill the first viewport — the crest does. Bottom padding
-   keeps the kicker clear of the crest's level seal pill (which sits at
-   top:-0.9rem on the crest below). */
-.heroProfile {
-  padding: var(--space-xl) var(--space-xl) var(--space-sm);
-  min-height: 0;
-  justify-content: flex-start;
-}
-
-/* A shared result leads with the crest, like a visitor view, so the hero
-   keeps its headline but gives up the reserved first viewport. */
-.heroShared {
-  padding: var(--space-xl) var(--space-xl) var(--space-sm);
-  min-height: 0;
-  justify-content: flex-start;
+  padding: 2.5rem var(--pm) 0;
 }
 
 .title {
+  max-width: 16em;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 3vw, 3.2rem);
   font-weight: 700;
-  color: var(--ink);
-  margin-bottom: var(--space-xs);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  /* Subtle letterpress highlight — parchment feel, not a gradient. */
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-/* Decorative flourish under hero title */
-.title::after {
-  content: '';
-  display: block;
-  width: 180px;
-  height: 3px;
-  margin: 0.8rem auto 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--parchment-edge),
-    var(--green-brand),
-    var(--parchment-edge),
-    transparent
-  );
-  border-radius: 2px;
-  -webkit-text-fill-color: initial;
-}
-
-.heroProfile .title {
-  font-size: clamp(0.8rem, 0.7rem + 0.4vw, 0.95rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-2);
-  margin-bottom: 0;
-  line-height: 1.2;
-}
-.heroProfile .title::after {
-  display: none;
-}
-
-@media (max-width: 520px) {
-  .hero {
-    padding: var(--space-2xl) var(--space-md) var(--space-md);
-  }
-  .heroProfile,
-  .heroShared {
-    padding: var(--space-lg) var(--space-md) var(--space-sm);
-  }
-  /* Bottom padding clears the crest's absolutely-positioned level seal
-     (top:-0.9rem) so the visitor pill and the seal don't collide on mobile. */
-  .heroVisitor {
-    padding-bottom: var(--space-md);
-  }
-  .title::after {
-    width: 120px;
-    margin-top: 0.6rem;
-  }
-}
-
-.subtitleHint {
-  font-size: 0.88rem;
-  color: var(--text-3);
-  margin-top: 0.3rem;
-  line-height: 1.5;
-  max-width: 440px;
-  margin-left: auto;
-  margin-right: auto;
+  font-size: clamp(2.5rem, 1rem + 8vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.028em;
+  color: var(--text);
+  text-wrap: balance;
 }
 
 .subtitle {
+  max-width: 34rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
   color: var(--text-2);
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
-  max-width: 440px;
-  margin: var(--space-sm) auto 0;
-  line-height: 1.55;
-  padding: 0 var(--space-sm);
+  text-wrap: pretty;
 }
 
-/* Visitor identity — a tight name tag, not a ceremony. Small avatar inline
-   with the name on a single row, so the LevelCrest below lands as the
-   hero of the page (which is the whole point on a shared profile). */
-.heroVisitor {
-  padding: var(--space-md) var(--space-md) 0;
-  min-height: 0;
+.subtitleHint {
+  max-width: 34rem;
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-3);
 }
+
+/* On a profile the crest carries the headline, so the title becomes the
+   series line: mono capitals after a short ink rule. */
+.heroProfile .title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.heroProfile .title::before {
+  content: '';
+  flex: none;
+  width: 2.5rem;
+  border-top: var(--rule);
+  transform: translateY(-0.3em);
+}
+
+/* A visitor's profile opens on their name: a square portrait, no frame,
+   beside the name at the chapter scale. */
 .visitorIdentity {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  margin: 0 auto;
-  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--parchment) 60%, transparent);
-  border: 1px solid color-mix(in srgb, var(--parchment-edge) 60%, transparent);
+  gap: 1rem;
 }
 .visitorAvatar,
 .visitorAvatarFallback {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
   flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 .visitorAvatar {
   object-fit: cover;
 }
 .visitorAvatarFallback {
-  background: var(--green-brand);
-  color: white;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.9rem;
   display: grid;
   place-items: center;
+  background: var(--green-dark);
+  color: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
 }
 .visitorName {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ink);
   margin: 0;
-  line-height: 1.1;
-  letter-spacing: -0.005em;
-}
-
-.progressSummary {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-lg);
-  margin-top: var(--space-md);
-  flex-wrap: wrap;
-}
-
-.progressChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.35rem 0.8rem;
-  border-radius: 20px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  color: var(--text-2);
-  box-shadow:
-    0 2px 8px rgba(80, 50, 10, 0.06),
-    0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: all var(--transition-smooth);
-}
-.progressChip:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 4px 12px rgba(80, 50, 10, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-}
-
-.chipDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 0 6px currentColor;
-}
-
-.chipLevel {
+  min-width: 0;
+  font-family: var(--font-display);
   font-weight: 700;
+  font-size: var(--chapter-h);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 380px) {
-  .title {
-    font-size: 1.4rem;
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 1.25rem;
   }
-  .progressSummary {
-    gap: var(--space-sm);
+  .heroProfile .title {
+    letter-spacing: 0.12em;
   }
-  .progressChip {
-    font-size: 0.65rem;
-    padding: 0.2rem 0.5rem;
+  .heroProfile .title::before {
+    width: 1.5rem;
   }
 }
