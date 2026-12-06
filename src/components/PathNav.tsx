@@ -32,11 +32,10 @@ function useIsDesktop(): boolean {
 /**
  * Sticky top nav — three tiles, one per skill path. Clicking a tile smooth-
  * scrolls to that path section. The active tile follows scroll via
- * `useActiveAxis`, the same hook that drives the active-card skin so tile
- * and card stay in sync.
+ * `useActiveAxis`.
  *
  * Returns null on desktop rather than using display:none, so the tile text
- * doesn't shadow the QuestPath ribbon text in visibility queries.
+ * doesn't shadow the QuestPath header text in visibility queries.
  */
 export default function PathNav({ state }: PathNavProps) {
   const isDesktop = useIsDesktop()

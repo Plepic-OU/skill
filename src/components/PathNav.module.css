@@ -1,7 +1,7 @@
 /*
  * PathNav: the three paths as a running tab strip, sticky below the 56px
- * header on phones. The path in view is ink and underlined, so the state
- * is not carried by colour alone.
+ * header on phones. The path in view is ink and ruled underneath, so the
+ * state is not carried by colour alone.
  */
 
 .nav {
@@ -13,18 +13,12 @@
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(10px);
 }
-.nav::after {
-  content: '';
-  position: absolute;
-  inset: auto var(--pm) 0;
-  border-bottom: 1px solid var(--border);
-}
-
 .tiles {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-sm);
+  border-bottom: 1px solid var(--border);
 }
 
 .tileItem {
@@ -42,6 +36,8 @@
   padding: 0;
   background: none;
   border: 0;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.95rem;
@@ -58,11 +54,7 @@
 
 .tileActive {
   color: var(--text);
-}
-.tileActive .name {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
+  border-bottom-color: var(--text);
 }
 
 .name {

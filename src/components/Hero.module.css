@@ -38,6 +38,7 @@
    series line: mono capitals after a short ink rule. */
 .heroProfile .title {
   display: flex;
+  max-width: none;
   align-items: baseline;
   gap: 1rem;
   font-family: var(--font-mono);

@@ -15,9 +15,8 @@ function getScrollTrigger(): number {
 
 /**
  * Tracks which QuestPath section is currently dominating the viewport based
- * on scroll position. Both the mobile PathNav (tile highlight) and the
- * SkillTree (active-card skin on touch devices, where :hover doesn't fire)
- * read this so the entire UI stays in sync as the user scrolls.
+ * on scroll position. The mobile PathNav reads this to highlight the tile of
+ * the path in view as the user scrolls.
  *
  * Active = the section whose top is the LARGEST value still <= the trigger.
  * That's the most recently crossed heading. If no section has crossed yet

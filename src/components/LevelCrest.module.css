@@ -221,7 +221,14 @@
   }
 }
 
-/* Below it, the number opens the chapter on its own line. */
+/* Below 820px the sticky PathNav (about 45px) stands under the header too. */
+@media (max-width: 819px) {
+  .crest {
+    scroll-margin-top: 116px;
+  }
+}
+
+/* Below 1024px the number opens the chapter on its own line. */
 @media (max-width: 1023px) {
   .levelSeal {
     margin-bottom: 1rem;
