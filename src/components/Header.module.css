@@ -347,14 +347,13 @@
   }
 }
 
-/* Small phones: the visitor keeps one way in, the owner loses the avatar
-   (Sign out still says who is in), and the lockup steps down a size. */
+/* Small phones: the owner loses the avatar (Sign out still says who is in),
+   the visitor's way in loses its frame, and the lockup steps down a size. */
 @media (max-width: 400px) {
   .logoLockup {
     zoom: 0.9;
   }
-  .userInfo,
-  .btnAssess + .btnSignInSecondary {
+  .userInfo {
     display: none;
   }
   .btnAssess {
@@ -362,6 +361,25 @@
     border: 0;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+}
+
+/* The narrowest phones: tighter gaps and smaller labels keep every control in 320px. */
+@media (max-width: 360px) {
+  .header {
+    column-gap: var(--space-xs);
+  }
+  .logoLockup {
+    zoom: 0.8;
+  }
+  .authArea {
+    gap: var(--space-sm);
+  }
+  .btnShare,
+  .btnSignInSecondary,
+  .btnSignOut,
+  .btnAssess {
+    font-size: 0.8rem;
   }
 }
 

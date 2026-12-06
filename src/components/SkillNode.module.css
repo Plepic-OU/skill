@@ -171,8 +171,9 @@
     max-height 0.5s var(--ease-settle),
     opacity 0.35s ease 0.05s;
 }
+/* The cap must clear the tallest detail: about 1,250px in the 820px three-column layout. */
 .expanded .detail {
-  max-height: 1200px;
+  max-height: 2000px;
   opacity: 1;
   margin-top: var(--space-sm);
 }
