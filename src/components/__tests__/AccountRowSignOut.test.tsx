@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import Header from '../Header'
+import AccountRow from '../AccountRow'
 import type { SyncStatus } from '../../types/skill-tree'
 
 vi.mock('../../contexts/AuthContext', () => ({
@@ -11,7 +11,7 @@ vi.mock('../../contexts/AuthContext', () => ({
 function renderHeader(syncStatus: SyncStatus) {
   render(
     <MemoryRouter>
-      <Header mode="owner" syncStatus={syncStatus} />
+      <AccountRow mode="owner" syncStatus={syncStatus} />
     </MemoryRouter>,
   )
 }

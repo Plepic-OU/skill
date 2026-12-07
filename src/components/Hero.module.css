@@ -57,7 +57,7 @@
   transform: translateY(-0.3em);
 }
 
-/* A visitor's profile opens on their name: a square portrait, no frame,
+/* A visitor's profile opens on their name: a round portrait, no frame,
    beside the name at the chapter scale. */
 .visitorIdentity {
   display: flex;
@@ -69,6 +69,7 @@
   flex-shrink: 0;
   width: 3.5rem;
   height: 3.5rem;
+  border-radius: 50%;
 }
 .visitorAvatar {
   object-fit: cover;

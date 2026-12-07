@@ -1,0 +1,237 @@
+/* The account row under the header: the reader's level and save state on the
+   left page margin, their account and the app's actions on the right one, a
+   hairline under the type area. No fill; it scrolls with the page, and its
+   height is fixed so nothing below moves when sign-in resolves. */
+.row {
+  min-height: 2.75rem;
+  margin: 0 var(--pm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+
+.status {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: normal;
+  color: var(--text-2);
+  white-space: nowrap;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.levelBadge:hover .levelClass {
+  color: var(--text);
+}
+.levelSeal {
+  font-style: normal;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.levelSealLabel {
+  margin-right: 0.25em;
+}
+.levelSealNumber {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.levelClass {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.levelPrefix {
+  margin-right: 0.3em;
+}
+
+/* The quiet controls are set as plepic.com's nav links. */
+.actions a,
+.btnShare,
+.btnSignInSecondary,
+.btnSignOut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: normal;
+  color: var(--text-2);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.actions a:hover,
+.btnShare:hover,
+.btnSignInSecondary:hover,
+.btnSignOut:hover {
+  color: var(--text);
+}
+.btnShareIcon {
+  font-size: 1.15rem;
+}
+
+/* "Sign in to save" as plepic.com's .btn-sm: ember (.btn-primary, dark text,
+   5.25:1 on accent) while it is the viewport's one accent, else ink outline.
+   Both variants share one box, so the step-down moves nothing. */
+.btnLogin,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: normal;
+  color: var(--text);
+  border: 1.5px solid;
+  border-radius: var(--rounded-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btnLogin {
+  background: var(--accent);
+  border-color: var(--accent);
+  transition: filter var(--transition-fast);
+}
+.btnLogin:hover {
+  filter: brightness(0.92);
+}
+.btnOutline {
+  background: transparent;
+  border-color: var(--text);
+  transition: opacity var(--transition-fast);
+}
+.btnOutline:hover {
+  opacity: 0.85;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.avatar,
+.avatarFallback {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.avatarFallback {
+  display: grid;
+  place-items: center;
+  background: var(--green-dark);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.displayName {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.syncStatus {
+  display: contents;
+}
+.syncBadge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  /* Once faded it leaves the row, so it no longer narrows the level badge beside it. */
+  animation:
+    badgeFadeIn 0.3s ease-out,
+    badgeFadeOut 0.4s ease-in 2.6s forwards,
+    badgeLeave 0s 3s forwards;
+}
+@keyframes badgeFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes badgeFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes badgeLeave {
+  to {
+    display: none;
+  }
+}
+
+/* plepic.com's touch target for .btn-sm. */
+@media (pointer: coarse), (max-width: 768px) {
+  .btnLogin,
+  .btnOutline {
+    min-height: 40px;
+  }
+}
+
+/* Phones keep one row: the avatar stands for the name, and the class name
+   gives way before the level number does. */
+@media (max-width: 768px) {
+  .actions {
+    gap: 1rem;
+  }
+  .displayName {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .levelPrefix {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .levelClass {
+    display: none;
+  }
+}

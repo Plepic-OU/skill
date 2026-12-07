@@ -6,6 +6,7 @@ import { useSyncState } from '../hooks/useSyncState'
 import { useOwnerRedirect } from '../hooks/useOwnerRedirect'
 import { usePublicProfile } from '../hooks/usePublicProfile'
 import { resetState } from '../data/state'
+import AccountRow from '../components/AccountRow'
 import Header from '../components/Header'
 import SkillTreeLayout from '../components/SkillTreeLayout'
 import { showToast } from '../components/Toast'
@@ -41,7 +42,8 @@ function VisitorProfile({ userId }: { userId: string | undefined }) {
   if (loading || error || !profile) {
     return (
       <>
-        <Header mode="visitor" />
+        <Header />
+        <AccountRow mode="visitor" />
         <main id="main-content" className={styles.visitorMessage}>
           {loading ? (
             <p>Loading profile...</p>
