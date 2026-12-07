@@ -71,9 +71,12 @@ describe('App', () => {
       expect(renderAt(path)).not.toBeNull()
     })
 
-    it('has a target while a profile loads', () => {
+    it('has a target while a profile loads', async () => {
       readPublicProfile.mockReturnValue(new Promise(() => {}))
-      expect(renderAt('/profile/someone')).not.toBeNull()
+      renderAt('/profile/someone')
+      await screen.findByText('Loading profile...')
+      const href = screen.getByRole('link', { name: /^skip to/i }).getAttribute('href') as string
+      expect(document.getElementById(href.slice(1))).not.toBeNull()
     })
 
     it('has a target on a profile that is not found', async () => {

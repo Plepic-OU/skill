@@ -1,6 +1,5 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, connectAuthEmulator } from 'firebase/auth'
-import { getFirestore, initializeFirestore, connectFirestoreEmulator } from 'firebase/firestore'
 
 // --- Env-var validation ---
 
@@ -32,18 +31,12 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-const app = initializeApp(firebaseConfig)
+export const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 
 // --- Preview / emulator wiring ---
 
-const emulatorHost = import.meta.env.VITE_EMULATOR_HOST as string | undefined
-
-// Firestore: preview mode uses initializeFirestore with ssl:true (Cloud Run terminates TLS,
-// nginx proxies to emulator over HTTP — avoids mixed-content block from connectFirestoreEmulator)
-export const db = emulatorHost
-  ? initializeFirestore(app, { host: emulatorHost, ssl: true })
-  : getFirestore(app)
+export const emulatorHost = import.meta.env.VITE_EMULATOR_HOST as string | undefined
 
 // Preview: connect Auth emulator via HTTPS (same-origin proxy on Cloud Run)
 if (emulatorHost) {
@@ -65,7 +58,6 @@ function shouldConnectEmulators(): boolean {
 if (shouldConnectEmulators()) {
   ;(globalThis as Record<string, unknown>)[EMULATORS_CONNECTED_KEY] = true
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
-  connectFirestoreEmulator(db, '127.0.0.1', 8080)
 
   // Expose auth helpers for E2E tests (dynamic import avoids test mock conflicts)
   if (typeof window !== 'undefined') {

@@ -84,6 +84,9 @@ importers:
       jsdom:
         specifier: ^29.0.1
         version: 29.0.1
+      lightningcss:
+        specifier: ^1.32.0
+        version: 1.32.0
       lint-staged:
         specifier: ^16.4.0
         version: 16.4.0

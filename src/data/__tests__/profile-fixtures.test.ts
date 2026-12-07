@@ -8,7 +8,7 @@ vi.mock('firebase/firestore', () => ({
   setDoc: vi.fn(),
   serverTimestamp: vi.fn(),
 }))
-vi.mock('../../firebase', () => ({ db: {} }))
+vi.mock('../../firestore', () => ({ db: {} }))
 
 // Stored profiles keep raw levels: integers per path plus the stakes zone.
 // Every PR must leave their meaning intact, so each fixture carries the level

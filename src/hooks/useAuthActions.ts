@@ -1,5 +1,4 @@
 import { useState, useCallback } from 'react'
-import { signOut } from '../data/auth'
 
 export function useAuthActions() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -17,7 +16,7 @@ export function useAuthActions() {
 
   const confirmSignOut = useCallback(() => {
     setIsConfirmOpen(false)
-    signOut()
+    import('../data/auth').then((auth) => auth.signOut())
   }, [])
 
   return {

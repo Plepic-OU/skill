@@ -65,6 +65,12 @@ a:focus-visible {
 }
 
 /* ── Material Symbols helper ── */
+/* Google's icon stylesheet set these first, at class weight; :where keeps every component size winning. */
+:where(.material-symbols-rounded) {
+  font-size: 24px;
+  display: inline-block;
+  -webkit-font-feature-settings: 'liga';
+}
 .material-symbols-rounded {
   font-family: 'Material Symbols Rounded';
   font-weight: normal;

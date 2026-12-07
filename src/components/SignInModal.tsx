@@ -1,8 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
 import { useDialog } from '../hooks/useDialog'
-import { signInWithGoogle } from '../data/auth'
-import { auth } from '../firebase'
 import demoAccountsData from '../../preview/demo-accounts.json'
 import styles from './SignInModal.module.css'
 
@@ -24,14 +21,17 @@ export default function SignInModal({ open, onClose }: SignInModalProps) {
   const [isSigningIn, setIsSigningIn] = useState(false)
 
   useEffect(() => {
-    if (open) setError(null)
+    if (!open) return
+    setError(null)
+    // Safari blocks a popup opened long after the click, so Firebase loads while the dialog is open.
+    import('../data/auth')
   }, [open])
 
-  async function handleProvider(signIn: () => Promise<unknown>) {
+  async function handleProvider(signIn: (auth: typeof import('../data/auth')) => Promise<unknown>) {
     setError(null)
     setIsSigningIn(true)
     try {
-      await signIn()
+      await signIn(await import('../data/auth'))
       onClose()
     } catch (err: unknown) {
       const code = (err as { code?: string }).code
@@ -77,7 +77,7 @@ export default function SignInModal({ open, onClose }: SignInModalProps) {
         <div className={styles.buttons}>
           <button
             className={styles.providerBtn}
-            onClick={() => handleProvider(signInWithGoogle)}
+            onClick={() => handleProvider((auth) => auth.signInWithGoogle())}
             disabled={isSigningIn}
           >
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -110,9 +110,7 @@ export default function SignInModal({ open, onClose }: SignInModalProps) {
                   key={account.email}
                   className={styles.providerBtn}
                   onClick={() =>
-                    handleProvider(() =>
-                      signInWithEmailAndPassword(auth, account.email, account.password),
-                    )
+                    handleProvider((auth) => auth.signInWithEmail(account.email, account.password))
                   }
                   disabled={isSigningIn}
                 >

@@ -12,7 +12,9 @@ Given('I sign in as a test user', async ({ page }) => {
   // Create user in emulator
   await createTestUser(TEST_EMAIL, TEST_PASSWORD)
 
-  // Sign in via the window-exposed Firebase SDK (dev mode only)
+  // Sign in via the window-exposed Firebase SDK (dev mode only). Firebase loads
+  // after the page does, so the bridge appears some time after the tree.
+  await page.waitForFunction(() => '__e2e_signInWithEmailAndPassword' in window)
   await page.evaluate(
     async ({ email, password }) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
