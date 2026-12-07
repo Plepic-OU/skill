@@ -24,7 +24,7 @@ Given('I sign in as a test user', async ({ page }) => {
     { email: TEST_EMAIL, password: TEST_PASSWORD },
   )
 
-  // Wait for header to reflect auth state
+  // Wait for the account row to reflect auth state
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible({ timeout: 5000 })
 })
 
@@ -39,9 +39,11 @@ Then('I should see the sign-in modal with Google option', async ({ page }) => {
   await expect(page.getByText('Sign in with Google')).toBeVisible()
 })
 
-Then('I should see the user avatar in the header', async ({ page }) => {
+Then('I should see the user avatar in the account row', async ({ page }) => {
   // Avatar fallback (letter) should be visible since emulator users have no photo
-  await expect(page.getByTestId('user-avatar')).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Account' }).getByTestId('user-avatar'),
+  ).toBeVisible()
 })
 
 Then('I should see a {string} button', async ({ page }, name: string) => {

@@ -1,15 +1,19 @@
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import Header from '../Header'
+import SkillTreeLayout from '../SkillTreeLayout'
+import { DEFAULT_STATE } from '../../data/state'
+import { mockUser } from './helpers'
 
+const auth = vi.hoisted(() => ({ user: null as unknown, loading: false }))
 vi.mock('../../contexts/AuthContext', () => ({
-  useAuth: () => ({ user: null, loading: false }),
+  useAuth: () => auth,
 }))
 
 function renderHeader() {
   render(
     <MemoryRouter>
-      <Header mode="landing" />
+      <Header />
     </MemoryRouter>,
   )
   return screen.getByRole('navigation')
@@ -87,17 +91,43 @@ describe('menu toggle', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Skill Tree' }))
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
   })
+})
 
-  // A dialog opened from the menu must not be left behind it.
-  it('closes when a control in it opens a dialog', () => {
-    HTMLDialogElement.prototype.showModal = function () {
-      this.setAttribute('open', '')
-    }
-    renderHeader()
-    const toggle = screen.getByLabelText('Toggle menu')
-    fireEvent.click(toggle)
-    fireEvent.click(screen.getByRole('button', { name: 'Sign in to save' }))
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
+// The app's controls live in the account row, so the header is plepic.com's in
+// every state: the same links and the menu toggle as its only button.
+describe('header in every state', () => {
+  const CLAIMED = { ...DEFAULT_STATE, autonomy: 3 }
+  afterEach(() => {
+    auth.user = null
+  })
+  it.each([
+    ['anonymous on the landing page', null, 'landing', false],
+    ['the signed-in owner', mockUser(), 'owner', false],
+    ['an anonymous visitor', null, 'visitor', true],
+    ['a signed-in visitor', mockUser(), 'visitor', true],
+  ] as const)('holds only the shared items for %s', (_, user, mode, readOnly) => {
+    auth.user = user
+    render(
+      <MemoryRouter>
+        <SkillTreeLayout headerMode={mode} state={CLAIMED} readOnly={readOnly} />
+      </MemoryRouter>,
+    )
+    const banner = screen.getByRole('banner')
+    // jsdom applies the stylesheet, so the toggle counts as hidden at its default width.
+    const links = within(banner).getAllByRole('link', { hidden: true })
+    expect(links.map((a) => a.getAttribute('aria-label') ?? a.textContent)).toEqual([
+      'Plepic home',
+      'Training',
+      'Team',
+      'Jobs',
+      'Skill Tree',
+      'EST',
+      'Talk to Kaido',
+    ])
+    expect(
+      within(banner)
+        .getAllByRole('button', { hidden: true })
+        .map((b) => b.getAttribute('aria-label')),
+    ).toEqual(['Toggle menu'])
   })
 })

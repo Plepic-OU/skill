@@ -1,7 +1,7 @@
 /* plepic.com's header, ported rule for rule from public-web's css/styles.css:
    the lockup on the left page margin, the running head in the middle, the nav
    and the one ink CTA on the right, a hairline under the type area. The app's
-   own controls sit in the nav before the CTA and read as nav links. */
+   own controls live in the account row below it, so this never changes. */
 .header {
   position: sticky;
   top: 0;
@@ -95,18 +95,10 @@
   color: var(--green-brand);
 }
 
-/* The middle column names where the reader is: the book, or once a level is
-   claimed, the reader's own level and class; the save state stands beside it. */
-.runningSlot {
-  grid-column: 2;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
+/* The running head: the middle column names the book. */
 .runningHead {
+  grid-column: 2;
+  justify-self: center;
   display: none;
   max-width: 100%;
   margin: 0;
@@ -124,50 +116,6 @@
   .runningHead {
     display: block;
   }
-}
-
-.levelBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75em;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 0 0.25rem;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: normal;
-  color: var(--text-2);
-  white-space: nowrap;
-  text-align: left;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-.levelBadge:hover .levelClass {
-  color: var(--text);
-}
-.levelSeal {
-  font-style: normal;
-  color: var(--text);
-  flex-shrink: 0;
-}
-.levelSealLabel {
-  margin-right: 0.25em;
-}
-.levelSealNumber {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.levelClass {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.levelPrefix {
-  margin-right: 0.3em;
 }
 
 .nav {
@@ -227,123 +175,6 @@
   transform: none !important;
 }
 
-/* The app's quiet controls are buttons set exactly as the nav's links. */
-.btnShare,
-.btnSignInSecondary,
-.btnSignOut {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: normal;
-  color: var(--text-2);
-  background: none;
-  border: 0;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.btnShare:hover,
-.btnSignInSecondary:hover,
-.btnSignOut:hover {
-  color: var(--text);
-}
-.btnShareIcon {
-  font-size: 1.15rem;
-}
-
-/* "Sign in to save": the viewport's one ember accent while the tree is
-   untouched, as plepic.com's .btn-primary.btn-sm (dark text, 5.25:1 on accent). */
-.btnLogin {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
-  background: var(--accent);
-  border: 0;
-  border-radius: var(--rounded-sm);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: filter var(--transition-fast);
-}
-.btnLogin:hover {
-  filter: brightness(0.92);
-}
-
-.userInfo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-.avatar,
-.avatarFallback {
-  width: 1.75rem;
-  height: 1.75rem;
-  object-fit: cover;
-}
-.avatarFallback {
-  display: grid;
-  place-items: center;
-  background: var(--green-dark);
-  color: var(--surface);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.8rem;
-}
-.displayName {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.syncStatus {
-  display: contents;
-}
-.syncBadge {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--green-dark);
-  /* Once faded it leaves the row, so it no longer narrows the level badge beside it. */
-  animation:
-    badgeFadeIn 0.3s ease-out,
-    badgeFadeOut 0.4s ease-in 2.6s forwards,
-    badgeLeave 0s 3s forwards;
-}
-@keyframes badgeFadeIn {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes badgeFadeOut {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes badgeLeave {
-  to {
-    display: none;
-  }
-}
-
 /* Mobile menu toggle */
 .menuToggle {
   grid-column: 3;
@@ -359,16 +190,8 @@
   min-height: 44px;
 }
 
-/* The row has no room for the name beside the nav; the opened menu shows it. */
-@media (min-width: 1151px) {
-  .displayName {
-    display: none;
-  }
-}
-
-/* plepic.com folds its nav at 768px. With the app's controls beside it, the
-   nav and a legible level badge fit only from 1151px, so here it folds up to 1150px. */
-@media (max-width: 1150px) {
+/* Up to 768px the nav folds into a full-screen menu behind the toggle. */
+@media (max-width: 768px) {
   .nav {
     display: none;
     position: fixed;
@@ -389,18 +212,5 @@
 
   .menuToggle {
     display: block;
-  }
-}
-
-/* Narrow phones: the class name gives way before the level number does. */
-@media (max-width: 560px) {
-  .levelPrefix {
-    display: none;
-  }
-}
-
-@media (max-width: 340px) {
-  .levelClass {
-    display: none;
   }
 }

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import Header from '../Header'
+import AccountRow from '../AccountRow'
 import type { SyncStatus } from '../../types/skill-tree'
 
 vi.mock('../../contexts/AuthContext', () => ({
@@ -10,12 +10,12 @@ vi.mock('../../contexts/AuthContext', () => ({
 function renderOwner(syncStatus: SyncStatus) {
   return (
     <MemoryRouter>
-      <Header mode="owner" syncStatus={syncStatus} />
+      <AccountRow mode="owner" syncStatus={syncStatus} />
     </MemoryRouter>
   )
 }
 
-describe('Header sync status', () => {
+describe('account row sync status', () => {
   it('keeps one live region mounted while the status changes', () => {
     const { rerender } = render(renderOwner('idle'))
     const region = screen.getByRole('status')

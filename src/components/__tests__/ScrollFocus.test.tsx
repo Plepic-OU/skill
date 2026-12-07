@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import Header from '../Header'
+import AccountRow from '../AccountRow'
 import LevelCrest from '../LevelCrest'
 import PathNav from '../PathNav'
 import SkillTree from '../SkillTree'
@@ -44,7 +44,7 @@ describe('scroll jumps move focus to their target', () => {
   it('focuses the class crest when the level badge is activated', () => {
     render(
       <MemoryRouter>
-        <Header mode="landing" state={STATE} />
+        <AccountRow mode="landing" state={STATE} />
         <LevelCrest state={STATE} />
       </MemoryRouter>,
     )
@@ -60,7 +60,7 @@ describe('scroll jumps move focus to their target', () => {
     }))
     render(
       <MemoryRouter>
-        <Header mode="landing" state={STATE} />
+        <AccountRow mode="landing" state={STATE} />
         <LevelCrest state={STATE} />
       </MemoryRouter>,
     )

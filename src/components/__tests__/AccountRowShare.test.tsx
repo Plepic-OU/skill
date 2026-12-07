@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import Header from '../Header'
+import AccountRow from '../AccountRow'
 import Toast from '../Toast'
 import type { SkillState } from '../../types/skill-tree'
 
@@ -16,7 +16,7 @@ describe('landing Share', () => {
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
     render(
       <MemoryRouter>
-        <Header mode="landing" state={STATE} />
+        <AccountRow mode="landing" state={STATE} />
         <Toast />
       </MemoryRouter>,
     )
@@ -29,12 +29,12 @@ describe('landing Share', () => {
     vi.unstubAllGlobals()
   })
 
-  // One ember accent per viewport: the header is sticky, so once the CTA below
-  // the crest exists, sign-in must step down to the quiet style.
+  // One ember accent per viewport: once the CTA below the crest exists, sign-in
+  // steps down to an ink outline.
   it('hands the accent to the CTA once a level is claimed', () => {
     const { rerender } = render(
       <MemoryRouter>
-        <Header
+        <AccountRow
           mode="landing"
           state={{ ...STATE, autonomy: 1, parallelExecution: 1, skillUsage: 1 }}
         />
@@ -45,11 +45,26 @@ describe('landing Share', () => {
 
     rerender(
       <MemoryRouter>
-        <Header mode="landing" state={STATE} />
+        <AccountRow mode="landing" state={STATE} />
       </MemoryRouter>,
     )
     const progressed = screen.getByRole('button', { name: /sign in/i })
-    expect(progressed.className).toContain('btnSignInSecondary')
+    expect(progressed.className).toContain('btnOutline')
     expect(progressed.className).not.toContain('btnLogin')
+  })
+})
+
+describe('landing sign-in', () => {
+  it('opens the sign-in dialog', () => {
+    HTMLDialogElement.prototype.showModal = function () {
+      this.setAttribute('open', '')
+    }
+    render(
+      <MemoryRouter>
+        <AccountRow mode="landing" />
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in to save' }))
+    expect(screen.getByRole('dialog', { name: 'Sign in' })).toBeInTheDocument()
   })
 })
