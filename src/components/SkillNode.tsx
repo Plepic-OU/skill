@@ -108,10 +108,7 @@ export default function SkillNode({
           </span>
         </span>
         <span className={styles.nodeText}>
-          {/* Hidden from the name computation so the visible name stays inside the aria-label. */}
-          <span className={styles.levelLabel} aria-hidden="true">
-            {levelLabel}
-          </span>
+          <span className={styles.levelLabel}>{levelLabel}</span>
           <span className={styles.nodeName}>{level.name}</span>
         </span>
         <span className={styles.expandArrow} aria-hidden="true">
