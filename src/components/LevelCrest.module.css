@@ -1,405 +1,208 @@
 /*
- * LevelCrest — RPG identity, echoes QuestPath ribbon language
- * Not a generic SaaS card: parchment surface, ribbon for the class title,
- * parchment-tinted XP bar, distinct max-level payoff.
+ * The result, set as a chapter opening: an ink rule, the level number big in
+ * the margin column the way a book sets a chapter numeral, the class as the
+ * heading beside it, then the figures as a ledger.
  */
 
 .crest {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-  max-width: 620px;
-  margin: var(--space-xl) auto var(--space-md);
-  padding: calc(var(--space-xl) + 0.3rem) var(--space-xl) var(--space-lg);
-  isolation: isolate;
-  /* Header is 56px sticky — offset so the crest seal isn't clipped when the
-     header level badge scrolls the user here. */
-  scroll-margin-top: 72px;
+  margin: 4.5rem 0 0;
+  padding: 1.25rem var(--pm) 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+  /* The header is sticky: the header level badge lands the rule under it. */
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
-
-/* Parchment backdrop with torn-edge feel rather than a rounded card */
 .crest::before {
   content: '';
   position: absolute;
-  inset: 0.2rem 1.2rem;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 20% 15%, rgba(180, 150, 100, 0.08), transparent 55%),
-    radial-gradient(ellipse at 85% 75%, rgba(140, 110, 70, 0.06), transparent 45%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--parchment) 92%, white) 0%,
-      var(--parchment) 100%
-    );
-  border-top: 1px solid color-mix(in srgb, var(--parchment-edge) 70%, white);
-  border-bottom: 1px solid color-mix(in srgb, var(--parchment-edge) 85%, var(--ink));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(80, 50, 10, 0.08);
+  inset: 0 var(--pm) auto;
+  border-top: var(--rule);
+  transform-origin: left center;
+}
+.crest > * {
+  grid-column: 1 / -1;
 }
 
-/* Decorative end-caps flanking the crest — echoes map cartouches */
-.crest::after {
-  content: '';
-  position: absolute;
-  top: calc(var(--space-xl) - 0.3rem);
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--parchment-edge) 80%, var(--green-dark)) 20%,
-    color-mix(in srgb, var(--parchment-edge) 80%, var(--green-dark)) 80%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* ── Ribbon holding the level number — a small seal-pill ── */
-
+/* ── The level: the number at numeral scale, "Lv" as its mono caption ── */
 .levelSeal {
-  position: absolute;
-  top: calc(-0.9rem);
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.85rem;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--green-brand) 85%, white) 0%,
-    var(--green-brand) 45%,
-    var(--green-dark) 100%
-  );
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  column-gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: normal;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  border-radius: 999px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
-    0 4px 10px rgba(19, 123, 48, 0.3),
-    0 1px 2px rgba(0, 0, 0, 0.2);
-  white-space: nowrap;
-  z-index: 1;
+  color: var(--text-2);
 }
 .levelSealNumber {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0;
+  order: -1;
+  flex-basis: 100%;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 0.5rem + 8vw, 7.7rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .sealIcon {
   font-family: 'Material Symbols Rounded';
-  font-size: 1rem;
+  font-size: 1.1rem;
   line-height: 1;
-  color: color-mix(in srgb, #fff 88%, #ffdb70);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--green-dark);
 }
 
-/* ── Class title block ── */
-
+/* ── The class ── */
 .title {
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.5rem);
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  max-width: 17em;
   margin: 0;
-  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--chapter-h);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
 }
 .prefix {
-  color: var(--green-dark);
-  font-style: italic;
-  font-weight: 600;
   display: block;
-  font-size: 0.55em;
-  letter-spacing: 0.02em;
-  margin-bottom: 0.2em;
-}
-.className {
-  display: inline-block;
-  position: relative;
+  margin-bottom: 0.25em;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.5em;
+  letter-spacing: 0;
+  color: var(--green-brand);
 }
 
 .tagline {
-  font-family: var(--font-body);
-  font-size: clamp(0.92rem, 0.9rem + 0.15vw, 1rem);
+  max-width: 40rem;
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
   color: var(--text-2);
-  text-align: center;
-  max-width: 440px;
-  margin: 0;
-  line-height: 1.45;
-  font-style: italic;
 }
 
-/* ── XP progress — vine-track rather than a raw progress bar ── */
-
-.barRow {
-  width: 100%;
-  max-width: 440px;
-  margin-top: var(--space-xs);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  align-items: center;
+/* ── Progress: a rule that fills ── */
+.barRow,
+.justReached,
+.sealMark {
+  max-width: 28rem;
+  margin-top: 1.75rem;
 }
 .bar {
   position: relative;
-  width: 100%;
-  height: 10px;
-  border-radius: 2px;
-  background:
-    linear-gradient(180deg, rgba(80, 50, 10, 0.08), rgba(80, 50, 10, 0.04)), var(--parchment);
-  border: 1px solid color-mix(in srgb, var(--parchment-edge) 80%, var(--ink));
-  overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(80, 50, 10, 0.1);
+  height: 3px;
+  background: var(--border);
 }
 .barFill {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--green-brand) 85%, white) 0%,
-    var(--green-brand) 50%,
-    var(--green-dark) 100%
-  );
-  border-right: 1px solid color-mix(in srgb, var(--green-dark) 70%, black);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 0 8px rgba(19, 123, 48, 0.3);
-  transition: width 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  inset: 0 auto 0 0;
+  background: var(--green-dark);
+  transition: width 0.7s var(--ease-settle);
 }
 
-.stats {
-  display: flex;
-  gap: 0.8rem;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: var(--text-2);
-  flex-wrap: wrap;
-  justify-content: center;
-  font-variant-numeric: tabular-nums;
-  margin-top: 0.1rem;
-}
-.stats b {
-  color: var(--ink);
-  font-weight: 700;
-}
-.stats .sep {
-  opacity: 0.3;
-}
-
-/* ── Axis breakdown ("By path") — clearly secondary to the class + level ── */
-
-.breakdown {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: var(--space-sm);
-  padding-top: var(--space-md);
-  width: 100%;
-  max-width: 460px;
-  border-top: 1px dashed color-mix(in srgb, var(--parchment-edge) 70%, transparent);
-}
-.breakdownLabel {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--text-2) 80%, var(--green-dark));
-}
-.breakdownRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.55rem 1.4rem;
-}
-.breakdownItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  color: var(--text-2);
-  font-variant-numeric: tabular-nums;
-}
-.breakdownDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 0 3px currentColor;
-}
-.breakdownName {
-  font-weight: 500;
-}
-.breakdownLevel {
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 0.02em;
-}
-
-/* ── Just-reached treatment: milestone stamp when xpIntoLevel === 0 ── */
-
-.justReached {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  max-width: 440px;
-  margin-top: var(--space-xs);
-}
-.justReachedStamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.95rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green-dark);
-  background: color-mix(in srgb, var(--green-brand) 8%, var(--parchment));
-  border: 1px dashed color-mix(in srgb, var(--green-dark) 55%, transparent);
-  border-radius: 999px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 1px 2px rgba(80, 50, 10, 0.06);
-}
-.justReachedIcon {
-  font-family: 'Material Symbols Rounded';
-  font-size: 1.05rem;
-  line-height: 1;
-  color: var(--green-brand);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--green-brand) 40%, transparent));
-}
-
-/* ── Max-level treatment: a sealed crest instead of a progress bar ── */
-
-.maxState .levelSeal {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--green-brand) 80%, #ffd475) 0%,
-    var(--green-brand) 45%,
-    var(--green-dark) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 230, 160, 0.5),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    0 4px 12px rgba(19, 123, 48, 0.35),
-    0 0 0 2px color-mix(in srgb, var(--parchment) 60%, #f5c24a) inset,
-    0 0 16px rgba(245, 194, 74, 0.35);
-}
-.maxState .sealIcon {
-  color: #ffe08a;
-  filter: drop-shadow(0 0 3px rgba(255, 210, 100, 0.6));
-}
-
-.sealMark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.2rem 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--green-dark);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
-  position: relative;
-}
-.sealMark::before,
-.sealMark::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--parchment-edge) 40%, var(--green-dark)),
-    transparent
-  );
-  max-width: 80px;
-}
+.justReachedStamp,
 .sealMarkText {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-dark);
 }
+.justReachedIcon,
 .sealGlyph {
   font-family: 'Material Symbols Rounded';
-  font-size: 1.2rem;
-  color: color-mix(in srgb, var(--green-dark) 80%, #d4a24c);
-  animation: sealShine 4s ease-in-out infinite;
-}
-@keyframes sealShine {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 1px rgba(245, 194, 74, 0.5));
-  }
-  50% {
-    filter: drop-shadow(0 0 6px rgba(245, 194, 74, 0.9));
-  }
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
-/* ── Level-up pulse ── */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.stats b {
+  font-weight: 700;
+  color: var(--text);
+}
 
-.levelUp {
-  animation: levelUpPulse 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+/* ── By path: a headed group of figures ── */
+.breakdown {
+  max-width: 40rem;
+  margin-top: 2rem;
 }
-@keyframes levelUpPulse {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.025);
-  }
-  100% {
-    transform: scale(1);
-  }
+.breakdownLabel {
+  display: block;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
 }
+.breakdownRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.breakdownItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0;
+}
+.breakdownLevel {
+  order: -1;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--green-dark);
+  font-variant-numeric: tabular-nums;
+}
+.breakdownName {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* ── Level up: the rule is inked again, left to right ── */
 .levelUp::before {
-  animation: crestGlow 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+  animation: ruleInk 0.9s var(--ease-settle);
 }
-@keyframes crestGlow {
-  0% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      inset 0 -1px 0 rgba(80, 50, 10, 0.08),
-      0 0 0 0 rgba(19, 123, 48, 0);
-  }
-  50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      inset 0 -1px 0 rgba(80, 50, 10, 0.08),
-      0 0 30px 6px rgba(19, 123, 48, 0.28);
-  }
-  100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      inset 0 -1px 0 rgba(80, 50, 10, 0.08),
-      0 0 0 0 rgba(19, 123, 48, 0);
+@keyframes ruleInk {
+  from {
+    transform: scaleX(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .levelUp,
-  .levelUp::before,
-  .sealGlyph {
+  .levelUp::before {
     animation: none;
   }
   .barFill {
@@ -407,54 +210,49 @@
   }
 }
 
-@media (max-width: 520px) {
+/* From 1024px the number hangs in the margin column beside the class. */
+@media (min-width: 1024px) {
+  .crest > * {
+    grid-column: 4 / -1;
+  }
+  .crest > .levelSeal {
+    grid-column: 1 / 4;
+    grid-row: 1 / span 20;
+  }
+}
+
+/* Below 820px the sticky PathNav (about 45px) stands under the header too. */
+@media (max-width: 819px) {
   .crest {
-    /* Bigger margin-top so the level seal (absolutely positioned at -0.9rem)
-       has clear breathing room from whatever sits above the crest — the
-       hero kicker on the owner page or the visitor name pill on shared
-       profiles. Padding-top also grows so the seal stays clear of the
-       italic stakes prefix sitting just below it. */
-    margin-top: var(--space-md);
-    padding: var(--space-xl) var(--space-lg) var(--space-md);
-    max-width: 100%;
-    gap: 0.65rem;
+    scroll-margin-top: calc(var(--header-height) + 3.75rem);
   }
-  /* Tighten parchment inset so bar + breakdown have clear margin from the edge */
-  .crest::before {
-    inset: 0.2rem 0.4rem;
+}
+
+/* Below 1024px the number opens the chapter on its own line. */
+@media (max-width: 1023px) {
+  .levelSeal {
+    margin-bottom: 1rem;
   }
-  .stats {
-    font-size: 0.82rem;
-    gap: 0.6rem;
+  .levelSealNumber {
+    flex-basis: auto;
+    margin: 0 0.5rem 0 0;
+    font-size: 3.5rem;
   }
-  /* Cap the bar narrower than the content area so it feels framed, not edge-to-edge */
-  .barRow {
-    max-width: 86%;
-  }
-  /* Stack the "By path" items so Skill Usage doesn't orphan onto its own line */
-  .breakdown {
-    max-width: 86%;
-    gap: 0.5rem;
-    margin-top: var(--space-md);
-    padding-top: var(--space-md);
-  }
+}
+
+@media (max-width: 480px) {
   .breakdownRow {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
   .breakdownItem {
-    width: 100%;
-    justify-content: space-between;
-    font-size: 0.85rem;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
   }
   .breakdownLevel {
-    margin-left: auto;
-  }
-  /* The max-level sealed mark also gets room so the dividers don't run out */
-  .sealMark {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
+    min-width: 3.4ch;
+    font-size: 1.35rem;
   }
 }

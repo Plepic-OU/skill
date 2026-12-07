@@ -83,8 +83,6 @@ export default function TrainingCTA({ variant, state }: TrainingCTAProps) {
       <a
         className={styles.textLink}
         href={trainingUrl(TRAINING_SOURCE[variant])}
-        target="_blank"
-        rel="noopener noreferrer"
         onClick={() => trackCtaClick('training_page', variant)}
       >
         See the training <span aria-hidden="true">→</span>

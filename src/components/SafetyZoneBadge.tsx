@@ -7,9 +7,11 @@ export default function SafetyZoneBadge({ zoneId }: { zoneId: SafetyZoneId }) {
   return (
     <div className={styles.stakesBadge}>
       <span className={styles.stakesBadgeTitle}>Stakes</span>
-      <span className={styles.stakesDot} style={{ background: zone.color }} />
-      <span className={styles.stakesLabel}>{zone.label}</span>
-      <span className={styles.stakesDesc}>{zone.desc}</span>
+      <p className={styles.stakesBody}>
+        <span className={styles.stakesDot} style={{ background: zone.color }} />
+        <span className={styles.stakesLabel}>{zone.label}</span>{' '}
+        <span className={styles.stakesDesc}>{zone.desc}</span>
+      </p>
     </div>
   )
 }

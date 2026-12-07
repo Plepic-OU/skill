@@ -1,344 +1,47 @@
-/* ── Node base ── */
+/*
+ * A level is a ledger line: its seal on the rail, its label and name in the
+ * text column, a hairline under the text column. No box at rest or on hover;
+ * hover and focus turn the name green. --seal, --seal-gap and --row-pad come
+ * from QuestPath.module.css.
+ */
+
 .node {
-  border-radius: 10px;
-  padding: var(--space-md) var(--space-lg);
-  cursor: pointer;
-  transition: all var(--transition-smooth);
   position: relative;
-  border: 2px solid transparent;
-  /* Keep expanded node below the sticky header when scrolled into view */
-  scroll-margin-top: 70px;
+  z-index: 1;
+  padding: var(--row-pad) 0;
+  cursor: pointer;
+  /* Keep an opened level below the sticky header when scrolled into view */
+  scroll-margin-top: calc(var(--header-height) + 0.875rem);
 }
-.node:hover {
-  transform: translateY(-3px) scale(1.01);
+.node::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--seal) + var(--seal-gap));
+  right: 0;
+  border-bottom: 1px solid var(--border);
 }
-/* Focus lands on the header button; ring the whole card as before. Where
-   :has() is unsupported the button keeps its own default ring. */
+/* Focus lands on the header button; ring the whole line. Where :has() is
+   unsupported the button keeps its own default ring. */
 .node:has(.nodeTop:focus-visible) {
-  outline: 2px solid var(--node-color, var(--green-brand));
+  outline: 2px solid var(--green-dark);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 .node:has(.nodeTop:focus-visible) .nodeTop:focus-visible {
   outline: none;
 }
-/* An open card only toggles from its header, so its details read as text. */
+/* An open level only toggles from its header, so its details read as text. */
 .expanded {
   cursor: default;
 }
 
-/* Scroll card base */
-.node::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* ── Claimed — archived, sealed, settled ── */
-.claimed {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--parchment) 88%, var(--parchment-dark)) 0%,
-    color-mix(in srgb, var(--parchment-dark) 70%, var(--parchment)) 100%
-  );
-  border-color: color-mix(in srgb, var(--node-color) 15%, var(--parchment-edge));
-  padding-top: calc(var(--space-sm) + 0.1rem);
-  padding-bottom: calc(var(--space-sm) + 0.1rem);
-  box-shadow:
-    0 3px 14px -4px rgba(80, 50, 10, 0.12),
-    0 1px 3px rgba(80, 50, 10, 0.05),
-    0 0 0 1px color-mix(in srgb, var(--node-color) 10%, rgba(180, 150, 100, 0.2)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(150, 120, 80, 0.1);
-}
-.claimed::before {
-  background: linear-gradient(
-    90deg,
-    rgba(180, 150, 100, 0.07) 0%,
-    transparent 8%,
-    transparent 92%,
-    rgba(180, 150, 100, 0.07) 100%
-  );
-  box-shadow:
-    inset 3px 0 6px -3px rgba(120, 90, 50, 0.08),
-    inset -3px 0 6px -3px rgba(120, 90, 50, 0.08);
-}
-/* Dog-eared corner fold — "filed away" */
-.claimed::after {
-  content: '';
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(
-    135deg,
-    transparent 0%,
-    transparent 48%,
-    color-mix(in srgb, var(--parchment-edge) 80%, var(--ink)) 49%,
-    color-mix(in srgb, var(--parchment-dark) 70%, var(--parchment)) 50%,
-    color-mix(in srgb, var(--parchment) 85%, white) 100%
-  );
-  border-bottom-right-radius: 10px;
-  box-shadow: -1px -1px 2px rgba(80, 50, 10, 0.08);
-  pointer-events: none;
-  opacity: 0.6;
-}
-.claimed:hover {
-  box-shadow:
-    0 5px 18px -4px rgba(80, 50, 10, 0.16),
-    0 2px 5px rgba(80, 50, 10, 0.07),
-    0 0 0 1px color-mix(in srgb, var(--node-color) 15%, rgba(180, 150, 100, 0.25)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(150, 120, 80, 0.1);
-}
-.claimed .indicator {
-  background: radial-gradient(
-    circle at 35% 35%,
-    color-mix(in srgb, var(--node-color) 100%, white 25%) 0%,
-    var(--node-color) 45%,
-    color-mix(in srgb, var(--node-color) 100%, black 35%) 100%
-  );
-  color: white;
-  box-shadow:
-    0 3px 12px var(--seal-shadow),
-    0 1px 4px rgba(0, 0, 0, 0.15),
-    0 0 0 2.5px color-mix(in srgb, var(--node-color) 75%, var(--green-dark)),
-    0 0 18px color-mix(in srgb, var(--node-color) 20%, transparent),
-    inset 0 2px 5px rgba(255, 255, 255, 0.35),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.25);
-}
-.claimed .indicator::after {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.1);
-  pointer-events: none;
-}
-.claimed:hover .indicator {
-  box-shadow:
-    0 4px 16px var(--seal-shadow),
-    0 2px 6px rgba(0, 0, 0, 0.18),
-    0 0 0 2.5px color-mix(in srgb, var(--node-color) 80%, var(--green-dark)),
-    0 0 24px color-mix(in srgb, var(--node-color) 28%, transparent),
-    inset 0 2px 5px rgba(255, 255, 255, 0.4),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.25);
-}
-.claimed .indicator .material-symbols-rounded {
-  font-size: 1.15rem;
-}
-.claimed .nodeName {
-  color: color-mix(in srgb, var(--ink) 88%, var(--text-3));
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.claimed .levelLabel {
-  color: color-mix(in srgb, var(--node-color) 75%, var(--text-3));
-  font-weight: 600;
-  opacity: 0.9;
-}
-.claimed .descPreview {
-  color: var(--text-3);
-  opacity: 0.75;
-  font-size: 0.74rem;
-}
-
-/* ── Frontier — beacon, magnetic, alive ── */
-.frontier {
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--node-color) 18%, transparent) 0%,
-      transparent 70%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--node-color) 10%, var(--parchment)) 0%,
-      color-mix(in srgb, var(--node-color) 7%, var(--parchment-dark)) 100%
-    );
-  border: 3px solid color-mix(in srgb, var(--node-color) 70%, var(--parchment-edge));
-  padding: calc(var(--space-md) + 0.25rem) calc(var(--space-lg) + 0.1rem);
-  transform: scale(1.02);
-  animation: frontierBreath 3.2s ease-in-out infinite;
-  /* Pulse only when the host QuestPath card is the active one — muted
-     cards keep the same look but pause the breathing. */
-  animation-play-state: var(--node-anim, running);
-  box-shadow:
-    0 6px 28px -2px color-mix(in srgb, var(--node-color) 28%, rgba(80, 50, 10, 0.15)),
-    0 2px 6px color-mix(in srgb, var(--node-color) 15%, rgba(0, 0, 0, 0.06)),
-    0 0 0 1px color-mix(in srgb, var(--node-color) 35%, transparent),
-    0 0 50px -8px color-mix(in srgb, var(--node-color) 35%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-@keyframes frontierBreath {
-  0%,
-  100% {
-    box-shadow:
-      0 6px 28px -2px color-mix(in srgb, var(--node-color) 28%, rgba(80, 50, 10, 0.15)),
-      0 2px 6px color-mix(in srgb, var(--node-color) 15%, rgba(0, 0, 0, 0.06)),
-      0 0 0 1px color-mix(in srgb, var(--node-color) 35%, transparent),
-      0 0 50px -8px color-mix(in srgb, var(--node-color) 35%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-  50% {
-    box-shadow:
-      0 8px 36px -2px color-mix(in srgb, var(--node-color) 38%, rgba(80, 50, 10, 0.18)),
-      0 3px 8px color-mix(in srgb, var(--node-color) 22%, rgba(0, 0, 0, 0.08)),
-      0 0 0 1px color-mix(in srgb, var(--node-color) 45%, transparent),
-      0 0 72px -6px color-mix(in srgb, var(--node-color) 50%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-}
-
-/* "Up next" pennant pinned to the top-right. Decorative: the header button's
-   name already says "up next", so the alt text after the slash is empty;
-   browsers without that syntax keep the first declaration. */
-.frontier::after {
-  content: 'Up next';
-  content: 'Up next' / '';
-  position: absolute;
-  top: -12px;
-  right: 14px;
-  padding: 0.25rem 0.85rem 0.25rem 1.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--node-color) 85%, white) 0%,
-    var(--node-color) 55%,
-    color-mix(in srgb, var(--node-color) 88%, black) 100%
-  );
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-  border-radius: 2px 6px 6px 2px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 6px 50%);
-  box-shadow:
-    0 2px 6px color-mix(in srgb, var(--node-color) 30%, rgba(0, 0, 0, 0.15)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.frontier .indicator {
-  background: radial-gradient(
-    circle at 50% 50%,
-    color-mix(in srgb, var(--node-color) 35%, var(--parchment)) 0%,
-    color-mix(in srgb, var(--node-color) 18%, var(--parchment)) 70%
-  );
-  color: var(--node-color);
-  animation: sealPulse 2.5s ease-in-out infinite;
-  animation-play-state: var(--node-anim, running);
-  border: 2.5px dashed color-mix(in srgb, var(--node-color) 65%, transparent);
-  box-shadow:
-    0 0 14px color-mix(in srgb, var(--node-color) 22%, transparent),
-    inset 0 0 12px color-mix(in srgb, var(--node-color) 12%, transparent);
-}
-.frontier .indicator .material-symbols-rounded {
-  font-size: 1.3rem;
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--node-color) 40%, transparent));
-}
-.frontier:hover {
-  transform: scale(1.03) translateY(-2px);
-  border-color: color-mix(in srgb, var(--node-color) 85%, var(--parchment-edge));
-}
-.frontier .nodeName {
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 1.1rem;
-  line-height: 1.15;
-}
-.frontier .levelLabel {
-  color: var(--node-color);
-  font-weight: 700;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-}
-.frontier .descPreview {
-  color: var(--text-2);
-  opacity: 0.95;
-  font-size: 0.82rem;
-}
-
-@keyframes sealPulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 0 color-mix(in srgb, var(--node-color) 35%, transparent),
-      0 0 14px color-mix(in srgb, var(--node-color) 22%, transparent),
-      inset 0 0 12px color-mix(in srgb, var(--node-color) 12%, transparent);
-  }
-  50% {
-    box-shadow:
-      0 0 0 8px color-mix(in srgb, var(--node-color) 0%, transparent),
-      0 0 22px color-mix(in srgb, var(--node-color) 14%, transparent),
-      inset 0 0 12px color-mix(in srgb, var(--node-color) 15%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .frontier {
-    animation: none;
-  }
-  .frontier .indicator {
-    animation: none;
-  }
-}
-
-/* ── Future ── */
-.future {
-  background: color-mix(in srgb, var(--parchment-dark) 40%, transparent);
-  border-color: transparent;
-  padding: var(--space-sm) var(--space-lg);
-}
-.future:hover {
-  transform: translateY(-2px);
-}
-.future .indicator {
-  background: var(--parchment-dark);
-  color: var(--text-3);
-  border: 1.5px solid var(--parchment-edge);
-  width: 30px;
-  height: 30px;
-}
-.future .indicator .material-symbols-rounded {
-  font-size: 1rem;
-}
-.future .nodeName {
-  color: var(--text-3);
-  font-weight: 500;
-  font-size: 0.85rem;
-}
-.future .levelLabel {
-  color: var(--text-3);
-}
-.future::after {
-  content: '';
-  position: absolute;
-  left: 5%;
-  right: 5%;
-  bottom: -2px;
-  height: 4px;
-  background: linear-gradient(0deg, rgba(180, 150, 100, 0.2), transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* ── Node internals ── */
+/* ── Header: seal · label and name · chevron ── */
 .nodeTop {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  /* Native button reset: the header keeps the card's look */
+  gap: var(--seal-gap);
   width: 100%;
+  min-height: var(--seal);
   padding: 0;
   border: 0;
   background: none;
@@ -350,17 +53,19 @@
 }
 
 .indicator {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  position: relative;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: all var(--transition-smooth);
-  position: relative;
+  width: var(--seal);
+  height: var(--seal);
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-3);
 }
 .indicator .material-symbols-rounded {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
 }
 
 .nodeText {
@@ -370,179 +75,196 @@
 
 .levelLabel {
   display: block;
+  margin-bottom: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   line-height: 1;
-  margin-bottom: 0.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
 .nodeName {
   display: block;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
+  color: var(--text);
+  transition: color var(--dur-fast) var(--ease-settle);
+}
+.node:hover .nodeName,
+.nodeTop:focus-visible .nodeName {
+  color: var(--green-brand);
+}
+
+.expandArrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.6rem;
+  color: var(--text-3);
+  transition: transform var(--transition-smooth);
+}
+.expanded .expandArrow {
+  transform: rotate(180deg);
+}
+
+.descPreview,
+.detail {
+  padding-left: calc(var(--seal) + var(--seal-gap));
 }
 
 .descPreview {
-  font-size: 0.78rem;
-  color: var(--text-3);
-  line-height: 1.45;
   margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-3);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* ── Expand arrow ── */
-.expandArrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  font-size: 0.6rem;
-  color: var(--text-3);
-  transition:
-    transform var(--transition-smooth),
-    opacity var(--transition-fast);
-  margin-left: auto;
-  flex-shrink: 0;
-  opacity: 0.4;
-  border-radius: 50%;
+/* ── Reached: a filled seal ── */
+.claimed .indicator {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--surface);
 }
-.expanded .expandArrow {
-  transform: rotate(180deg);
-  opacity: 0.7;
+.claimed .levelLabel {
+  color: var(--green-dark);
 }
-.node:hover .expandArrow {
-  opacity: 0.8;
-  background: rgba(0, 0, 0, 0.04);
+
+/* ── Up next: a dashed seal, the larger name, and the label says so ── */
+.frontier .indicator {
+  border: 1.5px dashed var(--green-brand);
+  color: var(--green-dark);
+}
+.frontier .levelLabel {
+  color: var(--green-dark);
+}
+.frontier .levelLabel::after {
+  content: ' · Up next';
+  content: ' · Up next' / '';
+}
+.frontier .nodeName {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.frontier .descPreview {
+  color: var(--text-2);
+}
+
+/* ── Not yet reached ── */
+.future .nodeName {
+  font-weight: 500;
+  color: var(--text-2);
 }
 
 /* ── Detail (expanded) ── */
 .detail {
   max-height: 0;
   overflow: hidden;
-  transition:
-    max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.35s ease 0.05s;
   opacity: 0;
+  transition:
+    max-height 0.5s var(--ease-settle),
+    opacity 0.35s ease 0.05s;
 }
+/* The cap must clear the tallest detail: about 1,250px in the 820px three-column layout. */
 .expanded .detail {
-  max-height: 1200px;
+  max-height: 2000px;
   opacity: 1;
-  margin-top: var(--space-md);
+  margin-top: var(--space-sm);
 }
 
 .descFull {
-  font-size: 0.84rem;
-  color: var(--text-2);
-  line-height: 1.6;
   margin-bottom: var(--space-md);
-  padding-top: var(--space-md);
-  border-top: 1px solid color-mix(in srgb, var(--parchment-edge) 70%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-2);
 }
 
 .sectionTitle {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: var(--text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   margin-bottom: var(--space-xs);
-}
-.sectionTitle + .sectionTitle {
-  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
 }
 .sectionTitle:not(:first-child) {
   margin-top: var(--space-lg);
 }
 
 .verificationText {
-  font-size: 0.78rem;
-  color: var(--text-2);
-  line-height: 1.5;
-  font-style: italic;
   margin-bottom: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 
 .detailList {
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 .detailList li {
-  font-size: 0.78rem;
-  color: var(--text-2);
-  line-height: 1.5;
-  padding: 0.2rem 0 0.2rem 1.2em;
   position: relative;
+  padding: 0.15rem 0 0.15rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 .detailList li::before {
-  content: '\203A';
+  content: '·';
   position: absolute;
   left: 0;
-  color: var(--node-color, var(--text-3));
   font-weight: 700;
-  font-size: 0.9rem;
-  line-height: 1.3;
+  color: var(--green-brand);
 }
 
-/* ── Action buttons ── */
+/* ── Actions: an ink outline to claim, an underlined link to step back ── */
 .actionBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: var(--space-lg);
+  min-height: 44px;
+  margin: var(--space-lg) 0 var(--space-sm);
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.78rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: 10px;
-  border: none;
+  font-size: 0.95rem;
+  line-height: normal;
+  color: var(--text);
+  background: transparent;
   cursor: pointer;
-  transition: all var(--transition-fast);
-}
-.actionBtn:hover {
-  opacity: 0.85;
-  transform: translateY(-1px);
-}
-.actionBtn:focus-visible {
-  outline: 2px solid var(--node-color, var(--green-brand));
-  outline-offset: 2px;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .claimBtn {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--node-color) 90%, white) 0%,
-    var(--node-color) 100%
-  );
-  color: white;
-  box-shadow:
-    0 2px 8px color-mix(in srgb, var(--node-color) 30%, transparent),
-    0 1px 2px rgba(0, 0, 0, 0.1);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--text);
+  border-radius: var(--rounded-md);
 }
-.claimBtn:hover {
-  box-shadow:
-    0 4px 14px color-mix(in srgb, var(--node-color) 40%, transparent),
-    0 2px 4px rgba(0, 0, 0, 0.12);
+.claimBtn:hover:not(:disabled) {
+  background: var(--green-surface);
+  border-color: var(--green-brand);
+  color: var(--green-dark);
 }
 
 .unclaimBtn {
-  background: transparent;
-  border: 1.5px solid var(--parchment-edge);
-  color: var(--text-3);
+  padding: 0;
+  border: 0;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.unclaimBtn:hover:not(:disabled) {
+  color: var(--text);
 }
 
-/* ── Claim animation ── */
+/* ── Claim animation: the seal is stamped ── */
 @keyframes sealStamp {
   0% {
     transform: scale(1.8) rotate(-15deg);
@@ -567,25 +289,5 @@
 @media (prefers-reduced-motion: reduce) {
   .justClaimed {
     animation: none !important;
-  }
-}
-
-/* ── Responsive ── */
-@media (max-width: 819px) {
-  .node {
-    padding: var(--space-md);
-  }
-  .indicator {
-    width: 36px;
-    height: 36px;
-  }
-  .indicator .material-symbols-rounded {
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .node {
-    padding: var(--space-sm) var(--space-md);
   }
 }

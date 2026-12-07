@@ -10,31 +10,26 @@
   pointer-events: none;
 }
 
+/* A slip of paper: cream, an ink edge, square corners, no shadow. */
 .toast {
+  padding: 0.65rem 1.1rem;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  padding: 0.6rem 1.2rem;
-  border-radius: 10px;
-  box-shadow:
-    0 4px 16px rgba(80, 50, 10, 0.12),
-    0 2px 4px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  background: var(--bg);
+  border: 1.5px solid currentColor;
   animation:
     slideUp 0.3s ease-out,
     fadeOut 0.3s ease-in 3.2s;
-  white-space: nowrap;
 }
 
 .success {
-  background: var(--green-surface);
   color: var(--green-dark);
-  border: 1px solid var(--green-light);
 }
 
 .error {
-  background: #fef2f2;
   color: #991b1b;
-  border: 1px solid #fecaca;
 }
 
 @keyframes slideUp {

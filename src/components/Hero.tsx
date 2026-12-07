@@ -14,7 +14,7 @@ export default function Hero({ visitorName, visitorAvatarUrl, variant = 'landing
   if (isVisitor) {
     const initial = visitorName?.[0]?.toUpperCase() ?? '?'
     return (
-      <section className={`${styles.hero} ${styles.heroVisitor}`}>
+      <section className={styles.hero}>
         <div className={styles.visitorIdentity}>
           {visitorAvatarUrl ? (
             <img
@@ -36,7 +36,7 @@ export default function Hero({ visitorName, visitorAvatarUrl, variant = 'landing
 
   if (variant === 'shared') {
     return (
-      <section className={`${styles.hero} ${styles.heroShared}`}>
+      <section className={styles.hero}>
         <h1 className={styles.title}>A shared skill map</h1>
         <p className={styles.subtitle}>Someone mapped their agentic coding skills.</p>
         <p className={styles.subtitleHint}>This is where they stand. Map your own in a minute.</p>

@@ -4,8 +4,8 @@ import SkillNode from './SkillNode'
 import { scrollBehavior } from '../scrollBehavior'
 import styles from './QuestPath.module.css'
 
-// Sticky header (56px) + sticky PathNav (~50px) + a small breathing gap.
-const HEADER_OFFSET = 120
+// Sticky header (64px) + sticky PathNav (~50px) + a small breathing gap.
+const HEADER_OFFSET = 128
 
 interface QuestPathProps {
   axis: Axis
@@ -136,11 +136,6 @@ export default function QuestPath({
   return (
     <div ref={containerRef} className={styles.questPath} data-quest-path={axisId} tabIndex={-1}>
       <div className={styles.pathHeader}>
-        <div className={styles.pathIcon}>
-          <span className="material-symbols-rounded" aria-hidden="true">
-            {axis.icon}
-          </span>
-        </div>
         <div className={styles.pathTitleGroup}>
           <h2 className={styles.pathTitle}>{axis.name}</h2>
           <p className={styles.pathSubtitle}>{axis.description}</p>

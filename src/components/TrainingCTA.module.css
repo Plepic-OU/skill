@@ -1,51 +1,67 @@
 /*
- * TrainingCTA — "How to level up from here", the bridge from a result to a
- * conversation, shown after the crest. Ember button recipe matches Header's
- * .btnLogin so the app keeps a single actionable accent per viewport; the
- * email route is outline, the training link is text.
+ * TrainingCTA, "How to level up from here": the bridge from a result to a
+ * conversation, set as the book's closing chapter on the recessed ground.
+ * Booking is the viewport's one ember accent; email is an ink outline, the
+ * training an underlined link.
  */
 
 .cta {
   position: relative;
-  z-index: 1;
-  max-width: 480px;
-  margin: 0 auto var(--space-xl);
-  padding: 0 var(--space-xl);
-  text-align: center;
+  margin-top: 4.5rem;
+  padding: 4.5rem var(--pm);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  background: var(--bg-alt);
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 4.5rem var(--pm) auto;
+  border-top: var(--rule);
+}
+.cta > * {
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 
 .heading {
+  max-width: 17em;
+  margin: 0;
+  padding-top: 1.25rem;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--chapter-h);
   font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--text);
-  line-height: 1.3;
-  margin: 0 0 var(--space-sm);
+  text-wrap: balance;
 }
 
 .lead {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.35rem;
   font-weight: 600;
-  color: var(--text);
   line-height: 1.4;
-  margin: 0 0 0.35rem;
+  color: var(--text);
+  text-wrap: pretty;
 }
 
 .sub {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  color: var(--text-2);
+  max-width: 34rem;
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
   line-height: 1.55;
-  margin: 0 0 var(--space-md);
+  color: var(--text-2);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin: 0 0 var(--space-md);
+  gap: var(--space-md);
+  margin-top: 2rem;
 }
 
 .btn,
@@ -53,69 +69,74 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.95rem 1.9rem;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 1.1rem;
   line-height: normal;
-  padding: 0.6rem 1.25rem;
-  border-radius: 8px;
-  cursor: pointer;
+  color: var(--text);
+  border: 1.5px solid transparent;
+  border-radius: var(--rounded-lg);
   text-decoration: none;
-  transition: filter var(--transition-fast);
+  transition:
+    filter var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
+/* Primary: accent orange, dark text (5.25:1 on accent). */
 .btn {
   background: var(--accent);
-  border: 1.5px solid transparent;
+}
+.btn:hover {
+  filter: brightness(0.92);
   color: var(--text);
 }
 
 .btnOutline {
   background: transparent;
-  border: 1.5px solid var(--green-brand);
-  color: var(--green-brand);
+  border-color: var(--text);
 }
-
-.btn:hover,
 .btnOutline:hover {
-  filter: brightness(0.92);
-}
-
-.btn:focus-visible,
-.btnOutline:focus-visible,
-.textLink:focus-visible {
-  outline: 2px solid var(--green-brand);
-  outline-offset: 2px;
+  background: var(--green-surface);
+  border-color: var(--green-brand);
+  color: var(--green-dark);
 }
 
 .textLink {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--text-2);
+  color: var(--text);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 3px;
+}
+.textLink:hover {
+  color: var(--green-dark);
 }
 
-.textLink:hover {
-  color: var(--text);
+/* From 1024px the chapter sets in the text column; the margin column stays empty. */
+@media (min-width: 1024px) {
+  .cta > * {
+    grid-column: 4 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta {
+    margin-top: 3.5rem;
+    padding-block: 3.5rem;
+  }
+  .cta::before {
+    top: 3.5rem;
+  }
 }
 
 @media (max-width: 520px) {
-  .cta {
-    padding: 0 var(--space-md);
-  }
-  .heading {
-    font-size: 1.1rem;
-  }
-  .lead {
-    font-size: 0.98rem;
-  }
-  .sub {
-    font-size: 0.82rem;
-  }
+  .actions,
   .btn,
   .btnOutline {
     width: 100%;

@@ -91,8 +91,7 @@ export default function SkillNode({
       data-level={level.level}
       // Pointer convenience only; the header button is the keyboard route.
       onClick={isExpanded ? undefined : onToggle}
-      // Not a tab stop, but a click anywhere still focuses the card as before,
-      // so QuestPath's :focus-within "active path" skin outlasts the hover.
+      // Not a tab stop, but a click anywhere still focuses the card as before.
       tabIndex={-1}
     >
       <button

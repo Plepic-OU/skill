@@ -2,20 +2,19 @@
 
 @import './fonts.css';
 
+/* The Book: a cream page, ink type, no texture. */
 :root {
   /* Opt out of automatic dark-mode inversion (e.g. Samsung Internet's
      "dark theme for websites") — the warm-cream brand is light-only by design. */
   color-scheme: light;
+}
 
-  /* Legacy parchment/ink aliases map onto the Plepic design system tokens
-     from plepic.com/css/tokens.css. Kept so component CSS can keep
-     using --parchment/--ink without rippling changes through every module. */
-  --parchment: var(--bg-alt, #f3efe7);
-  --parchment-dark: var(--border, #e5e2dc);
-  --parchment-edge: var(--border, #e5e2dc);
-  --ink: var(--text, #1c1c1a);
-  --ink-muted: var(--text-2, #4a4a45);
-  --seal-shadow: rgba(19, 123, 48, 0.18);
+/* plepic.com's fluid root, so the shared header and footer scale with it: from
+   1101px wide type and elements enlarge with the window. Media queries still read 16px. */
+@media (min-width: 1101px) {
+  html {
+    font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem);
+  }
 }
 
 *,
@@ -33,73 +32,36 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  position: relative;
   overflow-x: hidden;
 }
 
-/* ── Aged parchment texture (CSS only) ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse at 10% 15%, rgba(180, 150, 100, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 90% 20%, rgba(160, 130, 80, 0.07) 0%, transparent 40%),
-    radial-gradient(ellipse at 50% 90%, rgba(140, 110, 70, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 25% 55%, rgba(200, 170, 120, 0.05) 0%, transparent 35%),
-    radial-gradient(ellipse at 75% 65%, rgba(190, 160, 110, 0.04) 0%, transparent 30%),
-    radial-gradient(ellipse at 50% 0%, rgba(180, 160, 120, 0.04) 0%, transparent 60%);
-}
-
-/* Subtle linen/paper grain */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.018;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(120, 90, 50, 0.3) 2px,
-      transparent 3px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 3px,
-      rgba(120, 90, 50, 0.2) 3px,
-      transparent 4px
-    );
-  background-size:
-    5px 5px,
-    7px 7px;
+/* Dark green, not vivid: SC 1.4.11 needs 3:1 against cream, and vivid measures 2.15:1. */
+:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
 }
 
 /* ── Skip Link ── */
 .skip-link {
   position: absolute;
   top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: var(--pm);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   background: var(--green-brand);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 0 0 8px 8px;
+  color: var(--surface);
+  padding: 0.75rem var(--space-md);
+  border-radius: var(--rounded-xs);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   z-index: 200;
-  transition: top var(--transition-fast);
   text-decoration: none;
 }
 .skip-link:focus {
-  top: 0;
-  color: white;
+  top: var(--space-sm);
+  color: var(--surface);
 }
 
 /* ── Material Symbols helper ── */

@@ -1,27 +1,16 @@
+/* Three paths, three ruled columns across the type area, each numbered as a
+   chapter. Below 820px they stack and PathNav takes over. */
 .questMap {
-  position: relative;
-  z-index: 1;
-  /* Wider than the site container on purpose: three path cards side by side
-     need the room, and a regular desktop otherwise shows empty margins. */
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: var(--space-md) var(--space-md) var(--space-3xl);
+  counter-reset: path;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-3xl);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 3.5rem;
+  padding: 1.5rem var(--pm) 0;
 }
 
 @media (min-width: 820px) {
   .questMap {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
-    padding: 0 var(--space-xl) var(--space-4xl);
-  }
-}
-
-@media (max-width: 819px) {
-  .questMap {
-    max-width: 440px;
-    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(2 * var(--gutter));
   }
 }

@@ -182,7 +182,6 @@ export default function LevelCrest({ state, visitor }: LevelCrestProps) {
             const axis = skillTreeData.axes[id]
             return (
               <span key={id} className={styles.breakdownItem} data-axis={id}>
-                <span className={styles.breakdownDot} style={{ background: axis.color }} />
                 <span className={styles.breakdownName}>{axis.name}</span>
                 <span className={styles.breakdownLevel}>
                   {state[id]} / {axis.levels.length}
