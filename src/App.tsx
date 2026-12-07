@@ -1,12 +1,15 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router'
 import LandingPage from './pages/LandingPage'
-import ProfilePage from './pages/ProfilePage'
 import SharedResultPage from './pages/SharedResultPage'
 import { Lockup } from './components/Header'
 import Toast from './components/Toast'
 import { usePageViewTracking } from './hooks/usePageViewTracking'
 import { MAIN_SITE } from './data/links'
 import styles from './App.module.css'
+
+// Profiles need Firebase Auth and Firestore; the landing page needs neither.
+const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 
 export default function App() {
   usePageViewTracking()
@@ -18,7 +21,14 @@ export default function App() {
       </a>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/profile/:userId" element={<ProfilePage />} />
+        <Route
+          path="/profile/:userId"
+          element={
+            <Suspense>
+              <ProfilePage />
+            </Suspense>
+          }
+        />
         <Route path="/shared/:code" element={<SharedResultPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
