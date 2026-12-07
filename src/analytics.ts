@@ -54,11 +54,6 @@ export function initAnalytics(): void {
   enabled = isAnalyticsEnabled(window.location.hostname, readDoNotTrack())
   if (!enabled) return
 
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`
-  document.head.appendChild(script)
-
   const dataLayer = (window.dataLayer ??= [])
   // gtag.js executes only `arguments` objects pushed to the dataLayer; an array
   // is stored and silently ignored, so no hit ever reaches GA4.
@@ -70,6 +65,17 @@ export function initAnalytics(): void {
   // send_page_view: false — the router owns page views (see usePageViewTracking),
   // so the first load isn't counted twice.
   window.gtag('config', MEASUREMENT_ID, { send_page_view: false })
+
+  // gtag.js is 200 KB, so it loads after the page; until then the dataLayer
+  // holds every hit, the first page view included.
+  const loadGtag = () => {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`
+    document.head.appendChild(script)
+  }
+  if (document.readyState === 'complete') loadGtag()
+  else window.addEventListener('load', loadGtag, { once: true })
 }
 
 /**

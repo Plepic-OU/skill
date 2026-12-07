@@ -79,6 +79,23 @@ describe('initAnalytics', () => {
     ])
   })
 
+  it('loads gtag after the page and queues the first page view until then', () => {
+    vi.stubGlobal('location', { hostname: 'skill.plepic.com', origin: 'https://skill.plepic.com' })
+    vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading')
+    document.querySelectorAll(`script[src="${GTAG_SRC}"]`).forEach((script) => script.remove())
+
+    initAnalytics()
+    trackPageView('/')
+
+    expect(document.querySelector(`script[src="${GTAG_SRC}"]`)).toBeNull()
+    expect(window.dataLayer?.map((entry) => Array.from(entry as ArrayLike<unknown>)[1])).toContain(
+      'page_view',
+    )
+    window.dispatchEvent(new Event('load'))
+    expect(document.querySelector(`script[src="${GTAG_SRC}"]`)).not.toBeNull()
+    vi.restoreAllMocks()
+  })
+
   // gtag.js runs only `arguments` objects from the dataLayer. Arrays are kept
   // but never sent: that is why the property had no hit from this host.
   it('pushes arguments objects, which gtag.js executes, not arrays', () => {
