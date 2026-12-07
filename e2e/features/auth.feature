@@ -5,10 +5,10 @@ Feature: Authentication
     When I click the login button
     Then I should see the sign-in modal with Google option
 
-  Scenario: Sign in updates the header
+  Scenario: Sign in updates the account row
     Given I open the skill tree page
     And I sign in as a test user
-    Then I should see the user avatar in the header
+    Then I should see the user avatar in the account row
     And I should see a "Sign out" button
     And I should not see "Sign in to save"
 

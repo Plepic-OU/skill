@@ -1,5 +1,6 @@
 import { hasAnyProgress } from '../data/state'
 import type { AxisId, SafetyZoneId, SkillState, SyncStatus } from '../types/skill-tree'
+import AccountRow from './AccountRow'
 import FirstRunHint from './FirstRunHint'
 import Header from './Header'
 import Hero from './Hero'
@@ -74,7 +75,8 @@ export default function SkillTreeLayout({
 
   return (
     <>
-      <Header syncStatus={syncStatus} mode={headerMode} state={state} />
+      <Header />
+      <AccountRow syncStatus={syncStatus} mode={headerMode} state={state} />
       <Hero
         state={state}
         visitorName={visitorName}
