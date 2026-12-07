@@ -379,7 +379,8 @@ export default function Header({ syncStatus = 'idle', mode = 'landing', state }:
           <a href={`${MAIN_SITE}/et/`} lang="et" hrefLang="et">
             EST
           </a>
-          {!loading && user && (
+          {/* On someone else's profile the hero carries their avatar; a second one here would blur whose page it is. */}
+          {!loading && user && mode !== 'visitor' && (
             <div className={styles.userInfo}>
               {user.photoURL ? (
                 <img
