@@ -11,7 +11,7 @@
   padding: var(--row-pad) 0;
   cursor: pointer;
   /* Keep an opened level below the sticky header when scrolled into view */
-  scroll-margin-top: 70px;
+  scroll-margin-top: calc(var(--header-height) + 0.875rem);
 }
 .node::after {
   content: '';

@@ -3,8 +3,8 @@ import { skillTreeData } from '../data/skill-trees'
 import type { AxisId } from '../types/skill-tree'
 
 const AXIS_IDS = Object.keys(skillTreeData.axes) as AxisId[]
-// Sticky header (56px) + sticky PathNav (~50px) + breathing.
-const STICKY_STACK = 120
+// Sticky header (64px) + sticky PathNav (~50px) + breathing.
+const STICKY_STACK = 128
 
 function getScrollTrigger(): number {
   // A section flips to "active" once its top has scrolled into the upper

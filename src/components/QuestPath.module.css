@@ -17,7 +17,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  scroll-margin-top: 120px;
+  scroll-margin-top: calc(var(--header-height) + 4rem);
 }
 
 /* The numeral column is as wide as the seal and its gap, so the title stands

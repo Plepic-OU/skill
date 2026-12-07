@@ -1,49 +1,145 @@
-/* The colophon: an ink rule across the type area closes the book; the links
-   left, the imprint right. On phones it is the only way back to the main site.
-   After the closing chapter's recessed ground it sits flush, as on plepic.com. */
+/* plepic.com's footer, ported rule for rule from public-web's css/styles.css:
+   an ink rule across the type area closes the book, the lockup sits under the
+   header lockup on the same page margin. After the closing chapter's recessed
+   ground it sits flush. */
 .footer {
-  margin: 4.5rem var(--pm) 0;
-  padding: 1.75rem 0 2rem;
-  border-top: var(--rule);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-xl);
+  margin-top: 4.5rem;
+  background: var(--bg);
+  color: var(--text);
 }
 
 aside + .footer {
   margin-top: 0;
 }
 
-.footerNav {
+.container {
+  margin: 0 var(--pm);
+  padding: 1.75rem 0 2rem;
+  border-top: var(--rule);
+}
+
+/* One band: the brand left; the links and one line of legal fine print right.
+   Scopeful is the only page link; a hairline sets it apart from the contacts. */
+.footerInner {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-xl);
+}
+
+/* Zoom scales the lockup's rem ratios as one unit; 1.385 sets the tagline at 0.75rem. */
+.footer .footerLockup {
+  display: flex;
+  width: fit-content;
+  zoom: 1.385;
+}
+
+.footerMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
   column-gap: var(--space-lg);
 }
-.footerNav a {
+
+.footerLinks a {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   min-height: 2.75rem;
-  font-size: 0.95rem;
   color: var(--text-2);
-  text-decoration: none;
+  font-size: 0.95rem;
   transition: color var(--transition-fast);
+  text-decoration: none;
 }
-.footerNav a:hover {
+
+.footerLinks a:hover {
   color: var(--text);
 }
 
-.footerNote {
-  margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text-3);
+.footerLinks svg {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.6;
+  flex-shrink: 0;
 }
-.footerNote a {
+
+.footerSep {
+  width: 1px;
+  height: 1.1rem;
+  background: var(--border);
+}
+
+.footerLegal {
+  margin: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.footerLegal strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Brand green on cream is 5.0:1 (AA); the underline carries the link without colour. */
+.footerLegal a {
   color: var(--green-brand);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.colophon {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* Below this the brand and the links no longer fit one row: stack them left. */
+@media (max-width: 1100px) {
+  .footerInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footerMeta {
+    align-items: flex-start;
+  }
+  .footerLegal,
+  .colophon {
+    text-align: left;
+  }
+}
+
+/* On a phone the brand, the links and the legal line stack and centre. */
+@media (max-width: 600px) {
+  .footerInner,
+  .footerMeta {
+    align-items: center;
+  }
+  .footerLinks {
+    justify-content: center;
+  }
+  .footerSep {
+    display: none;
+  }
+  .footerLegal {
+    text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-bottom: 1.5rem;
+  }
 }

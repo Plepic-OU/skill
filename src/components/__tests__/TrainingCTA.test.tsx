@@ -56,10 +56,12 @@ describe('TrainingCTA', () => {
     expect(params.get('body')).not.toContain('Test User')
   })
 
-  it('keeps the training page link with skill-tree attribution', () => {
+  it('opens the training page in the same tab, with skill-tree attribution', () => {
     render(<TrainingCTA variant="owner" state={PROGRESSED} />)
+    const link = screen.getByRole('link', { name: /see the training/i })
+    expect(link).not.toHaveAttribute('target')
     const url = new URL(hrefOf(/see the training/i))
-    expect(url.origin + url.pathname).toBe('https://plepic.com/training')
+    expect(url.origin + url.pathname).toBe('https://plepic.com/training/')
     expect(url.searchParams.get('utm_source')).toBe('skilltree')
     expect(url.searchParams.get('utm_medium')).toBe('app')
     expect(url.searchParams.get('utm_campaign')).toBe('skilltree_completion')

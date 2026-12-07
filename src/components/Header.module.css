@@ -1,32 +1,54 @@
-/* The running head, as on plepic.com: the lockup on the left page margin, the
-   chapter in the middle, the way out and the account on the right, and a
-   hairline under the type area. */
+/* plepic.com's header, ported rule for rule from public-web's css/styles.css:
+   the lockup on the left page margin, the running head in the middle, the nav
+   and the one ink CTA on the right, a hairline under the type area. The app's
+   own controls sit in the nav before the CTA and read as nav links. */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: 56px;
-  padding: 0 var(--pm);
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.headerInner {
+  height: 100%;
+  margin: 0 var(--pm);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--gutter);
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(12px);
-}
-.header::after {
-  content: '';
-  position: absolute;
-  inset: auto var(--pm) 0;
   border-bottom: 1px solid var(--border);
 }
 
-/* Logo lockup: wordmark, crystalline butterfly, tagline, at public-web's ratios. */
+.headerLockup {
+  zoom: 1.25;
+}
+.headerLockup .logoButterfly {
+  width: 1.875rem;
+  height: 1.75rem;
+}
+.headerLockup .logoTagline {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .headerLockup .logoTagline {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .headerLockup {
+    zoom: 1.1;
+  }
+}
+
+/* Logo lockup: wordmark, crystalline butterfly, tagline. One row. */
 .logoLockup {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  zoom: 1.25;
   line-height: normal;
   text-decoration: none;
 }
@@ -36,17 +58,15 @@
   font-size: 1.5rem;
   letter-spacing: 0.01em;
   color: var(--green-brand);
+  line-height: normal;
 }
 .logoButterfly {
   display: block;
-  flex-shrink: 0;
-  width: 1.875rem;
-  height: 1.75rem;
   shape-rendering: crispEdges;
 }
+/* Sizes are ratios of the 1.5rem wordmark: two lines from its cap line to its baseline. */
 .logoTagline {
   position: relative;
-  display: none;
   align-self: flex-start;
   margin-top: 0.192rem;
   padding-left: 0.63rem;
@@ -62,8 +82,10 @@
   position: absolute;
   left: 0;
   top: 0.15rem;
+  width: 1px;
   height: 1.053rem;
-  border-left: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  background: var(--text);
+  opacity: 0.22;
 }
 .logoTagline > span {
   display: block;
@@ -74,13 +96,44 @@
 }
 
 /* The middle column names where the reader is: the book, or once a level is
-   claimed, the reader's own level and class. */
-.runningHead,
-.levelBadge {
+   claimed, the reader's own level and class; the save state stands beside it. */
+.runningSlot {
   grid-column: 2;
-  justify-self: center;
-  max-width: 100%;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.runningHead {
+  display: none;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 1280px) {
+  .runningHead {
+    display: block;
+  }
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 0.25rem;
   overflow: hidden;
   font-family: var(--font-display);
   font-style: italic;
@@ -88,23 +141,10 @@
   line-height: normal;
   color: var(--text-2);
   white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.runningHead {
-  display: none;
-  margin: 0;
-}
-
-.levelBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75em;
-  min-height: 44px;
-  padding: 0 0.25rem;
+  text-align: left;
   background: none;
   border: 0;
   cursor: pointer;
-  text-align: left;
 }
 .levelBadge:hover .levelClass {
   color: var(--text);
@@ -130,82 +170,89 @@
   margin-right: 0.3em;
 }
 
-/* The right page margin: the way back to plepic.com, then the account. */
-.authArea {
+.nav {
   grid-column: 3;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-}
-.parentNav {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
+  gap: 1.75rem;
 }
 
-/* Every quiet control reads as a nav link: ink-grey, ink on hover, 44px tall. */
-.backToMain,
+.nav a {
+  font-size: 1rem;
+  line-height: normal;
+  color: var(--text-2);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+/* Current page: colour and underline, so the state is not carried by colour alone. */
+.nav a[aria-current='page'] {
+  color: var(--green-brand);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Nav CTA: the design system's .btn-outline.btn-sm, in ink. */
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  padding: 0.75rem 1rem !important;
+  min-height: 2.75rem;
+  border: 1.5px solid var(--text) !important;
+  color: var(--text) !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.navCta:hover {
+  opacity: 0.85;
+  background: transparent !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* The app's quiet controls are buttons set exactly as the nav's links. */
 .btnShare,
 .btnSignInSecondary,
 .btnSignOut {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-height: 44px;
-  padding: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: normal;
   color: var(--text-2);
   background: none;
   border: 0;
   white-space: nowrap;
-  text-decoration: none;
   cursor: pointer;
-  transition: color var(--transition-fast);
 }
-.backToMain:hover,
 .btnShare:hover,
 .btnSignInSecondary:hover,
 .btnSignOut:hover {
   color: var(--text);
 }
-.parentNavLink {
-  composes: backToMain;
-}
-/* An outbound link carries the arrow plepic.com gives its external nav links. */
-.parentNavLink::after {
-  content: '\2197';
-  content: '\2197' / '';
-  margin-left: 0.1em;
-  font-size: 0.85em;
-  color: var(--text-3);
-}
 .btnShareIcon {
   font-size: 1.15rem;
-}
-
-/* The one way in: an ink outline, like plepic.com's nav button. */
-.btnAssess,
-.btnViewProfile {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
-  border: 1.5px solid var(--text);
-  border-radius: var(--rounded-sm);
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background var(--transition-fast);
-}
-.btnAssess:hover,
-.btnViewProfile:hover {
-  background: var(--green-surface);
 }
 
 /* "Sign in to save": the viewport's one ember accent while the tree is
@@ -213,7 +260,7 @@
 .btnLogin {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0 1rem;
   font-family: var(--font-body);
   font-weight: 600;
@@ -237,8 +284,8 @@
 }
 .avatar,
 .avatarFallback {
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   object-fit: cover;
 }
 .avatarFallback {
@@ -266,6 +313,7 @@
 }
 .syncBadge {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.2rem;
   font-family: var(--font-mono);
@@ -274,9 +322,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--green-dark);
+  /* Once faded it leaves the row, so it no longer narrows the level badge beside it. */
   animation:
     badgeFadeIn 0.3s ease-out,
-    badgeFadeOut 0.4s ease-in 2.6s forwards;
+    badgeFadeOut 0.4s ease-in 2.6s forwards,
+    badgeLeave 0s 3s forwards;
 }
 @keyframes badgeFadeIn {
   from {
@@ -288,98 +338,64 @@
     opacity: 0;
   }
 }
-
-.btnLoginFull {
-  display: none;
-}
-
-/* ── Responsive ── */
-
-@media (min-width: 640px) {
-  .btnLoginFull {
-    display: inline;
-  }
-  .btnLoginShort {
+@keyframes badgeLeave {
+  to {
     display: none;
   }
 }
 
-@media (min-width: 768px) {
-  .runningHead {
-    display: block;
-  }
+/* Mobile menu toggle */
+.menuToggle {
+  grid-column: 3;
+  justify-self: end;
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
 }
 
-@media (min-width: 1100px) {
-  .logoTagline {
-    display: block;
-  }
-}
-
-@media (max-width: 767px) {
-  .logoLockup {
-    zoom: 1.1;
-  }
-}
-
-/* Compact phones: the footer carries the parent-site nav, the avatar stands
-   for the name, and the class name gives way before the level number does. */
-@media (max-width: 560px) {
-  .header {
-    column-gap: var(--space-sm);
-  }
-  .logoLockup {
-    zoom: 1;
-  }
-  .parentNav,
-  .btnShareLabel,
-  .levelPrefix,
+/* The row has no room for the name beside the nav; the opened menu shows it. */
+@media (min-width: 1151px) {
   .displayName {
     display: none;
   }
-  .authArea {
-    gap: 0.75rem;
-  }
-  .btnAssess,
-  .btnViewProfile {
-    padding: 0 0.75rem;
-    font-size: 0.85rem;
-  }
 }
 
-/* Small phones: the owner loses the avatar (Sign out still says who is in),
-   the visitor's way in loses its frame, and the lockup steps down a size. */
-@media (max-width: 400px) {
-  .logoLockup {
-    zoom: 0.9;
-  }
-  .userInfo {
+/* plepic.com folds its nav at 768px. With the app's controls beside it, the
+   nav and a legible level badge fit only from 1151px, so here it folds up to 1150px. */
+@media (max-width: 1150px) {
+  .nav {
     display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: calc(100dvh - var(--header-height));
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-lg);
+    overflow-y: auto;
   }
-  .btnAssess {
-    padding: 0;
-    border: 0;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+
+  .nav.navActive {
+    display: flex;
+  }
+
+  .menuToggle {
+    display: block;
   }
 }
 
-/* The narrowest phones: tighter gaps and smaller labels keep every control in 320px. */
-@media (max-width: 360px) {
-  .header {
-    column-gap: var(--space-xs);
-  }
-  .logoLockup {
-    zoom: 0.8;
-  }
-  .authArea {
-    gap: var(--space-sm);
-  }
-  .btnShare,
-  .btnSignInSecondary,
-  .btnSignOut,
-  .btnAssess {
-    font-size: 0.8rem;
+/* Narrow phones: the class name gives way before the level number does. */
+@media (max-width: 560px) {
+  .levelPrefix {
+    display: none;
   }
 }
 

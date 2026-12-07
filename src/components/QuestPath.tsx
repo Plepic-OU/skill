@@ -4,8 +4,8 @@ import SkillNode from './SkillNode'
 import { scrollBehavior } from '../scrollBehavior'
 import styles from './QuestPath.module.css'
 
-// Sticky header (56px) + sticky PathNav (~50px) + a small breathing gap.
-const HEADER_OFFSET = 120
+// Sticky header (64px) + sticky PathNav (~50px) + a small breathing gap.
+const HEADER_OFFSET = 128
 
 interface QuestPathProps {
   axis: Axis

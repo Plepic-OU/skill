@@ -35,10 +35,15 @@ describe('trainingUrl', () => {
     }
   })
 
-  it('puts the nav placements on the nav campaign', () => {
-    for (const source of ['header_nav', 'footer_nav'] as const) {
-      expect(new URL(trainingUrl(source)).searchParams.get('utm_campaign')).toBe('skilltree_nav')
-    }
+  it('puts the header placement on the nav campaign', () => {
+    expect(new URL(trainingUrl('header_nav')).searchParams.get('utm_campaign')).toBe(
+      'skilltree_nav',
+    )
+  })
+
+  // plepic.com serves /training/; the bare path costs a 301 before the page.
+  it('points at the training page itself, not a redirect to it', () => {
+    expect(new URL(trainingUrl('header_nav')).pathname).toBe('/training/')
   })
 })
 

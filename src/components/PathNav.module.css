@@ -1,12 +1,12 @@
 /*
- * PathNav: the three paths as a running tab strip, sticky below the 56px
+ * PathNav: the three paths as a running tab strip, sticky below the
  * header on phones. The path in view is ink and ruled underneath, so the
  * state is not carried by colour alone.
  */
 
 .nav {
   position: sticky;
-  top: 56px;
+  top: var(--header-height);
   z-index: 50;
   margin-top: 1rem;
   padding: 0 var(--pm);

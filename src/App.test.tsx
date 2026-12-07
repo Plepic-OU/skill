@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import App from './App'
 import { skillTreeData } from './data/skill-trees'
@@ -83,5 +83,57 @@ describe('App', () => {
       const href = screen.getByRole('link', { name: /^skip to/i }).getAttribute('href') as string
       expect(document.getElementById(href.slice(1))).not.toBeNull()
     })
+  })
+
+  // plepic.com's footer, plus the repo's GitHub link.
+  it("closes on plepic.com's footer", () => {
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    )
+    const footer = within(screen.getByRole('contentinfo'))
+    expect(footer.getByRole('link', { name: 'Plepic home' })).toHaveAttribute(
+      'href',
+      'https://plepic.com/',
+    )
+    expect(footer.getByRole('link', { name: 'Scopeful' })).toHaveAttribute(
+      'href',
+      'https://plepic.com/scopeful/',
+    )
+    expect(footer.getByRole('link', { name: 'Follow on LinkedIn' })).toBeInTheDocument()
+    expect(footer.getByRole('link', { name: '+372 5077 333' })).toBeInTheDocument()
+    expect(footer.getByRole('link', { name: 'kaido@plepic.com' })).toBeInTheDocument()
+    expect(footer.getByRole('link', { name: '#claude-code-ee' })).toBeInTheDocument()
+    expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/Plepic-OU/skill',
+    )
+    expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+      'href',
+      'https://plepic.com/privacy/',
+    )
+    expect(
+      footer.getByText('Set in Bitter, Hanken Grotesk and JetBrains Mono.'),
+    ).toBeInTheDocument()
+  })
+
+  // Moving between the two sites stays in one tab. A shared result renders
+  // every exit at once: header, the training CTA and footer.
+  it('opens no plepic.com link in a new tab', () => {
+    render(
+      <MemoryRouter initialEntries={['/shared/3-4-4-hardcore']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const plepicLinks = screen
+      .getAllByRole('link')
+      .filter((a) =>
+        new URL(a.getAttribute('href') ?? '', 'https://skill.plepic.com').host.endsWith(
+          'plepic.com',
+        ),
+      )
+    expect(plepicLinks.map((a) => a.textContent)).toContain('See the training →')
+    for (const link of plepicLinks) expect(link).not.toHaveAttribute('target')
   })
 })

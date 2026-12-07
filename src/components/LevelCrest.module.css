@@ -12,8 +12,8 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
   align-items: start;
-  /* The header is 56px and sticky: the header level badge lands the rule under it. */
-  scroll-margin-top: 72px;
+  /* The header is sticky: the header level badge lands the rule under it. */
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 .crest::before {
   content: '';
@@ -224,7 +224,7 @@
 /* Below 820px the sticky PathNav (about 45px) stands under the header too. */
 @media (max-width: 819px) {
   .crest {
-    scroll-margin-top: 116px;
+    scroll-margin-top: calc(var(--header-height) + 3.75rem);
   }
 }
 

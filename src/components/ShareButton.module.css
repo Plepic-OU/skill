@@ -1,34 +1,23 @@
-/* The owner's Share: an ink outline, like plepic.com's nav button. */
+/* The owner's Share, set as the header nav's links. */
 .shareBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  min-height: 44px;
-  padding: 0 1rem;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
   font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
-  background: transparent;
-  border: 1.5px solid var(--text);
-  border-radius: var(--rounded-sm);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: normal;
+  color: var(--text-2);
+  background: none;
+  border: 0;
   cursor: pointer;
-  transition: background var(--transition-fast);
 }
 .shareBtn:hover {
-  background: var(--green-surface);
+  color: var(--text);
 }
 
 .shareIcon {
-  font-size: 1.1rem;
-}
-
-/* Compact phones: no room for a frame, so it reads as the nav links beside it. */
-@media (max-width: 560px) {
-  .shareBtn {
-    padding: 0;
-    border: 0;
-    font-weight: 500;
-    color: var(--text-2);
-  }
+  font-size: 1.15rem;
 }

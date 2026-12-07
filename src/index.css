@@ -9,6 +9,14 @@
   color-scheme: light;
 }
 
+/* plepic.com's fluid root, so the shared header and footer scale with it: from
+   1101px wide type and elements enlarge with the window. Media queries still read 16px. */
+@media (min-width: 1101px) {
+  html {
+    font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem);
+  }
+}
+
 *,
 *::before,
 *::after {
