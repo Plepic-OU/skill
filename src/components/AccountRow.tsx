@@ -11,6 +11,7 @@ import ShareButton, { copyLink } from './ShareButton'
 import type { SkillState, SyncStatus } from '../types/skill-tree'
 import { scrollBehavior } from '../scrollBehavior'
 import styles from './AccountRow.module.css'
+import Pictogram from './Pictogram'
 
 interface AccountRowProps {
   syncStatus?: SyncStatus
@@ -132,9 +133,7 @@ function LandingControls({ onSignIn, onShare, accent }: LandingControlsProps) {
   return (
     <>
       <button className={styles.btnShare} onClick={onShare} aria-label="Share result link">
-        <span className={`material-symbols-rounded ${styles.btnShareIcon}`} aria-hidden="true">
-          share
-        </span>
+        <Pictogram name="link" className={styles.btnShareIcon} />
         Share
       </button>
       <button className={accent ? styles.btnLogin : styles.btnOutline} onClick={onSignIn}>

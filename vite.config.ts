@@ -58,8 +58,43 @@ function inlineStylesheet(): Plugin {
   }
 }
 
+const SPRITE = /<svg class="svg-sprite"[\s\S]*?<\/svg>/
+
+// Pictograms come from plepic.com's training page, next to the stylesheet. The build
+// throws when an id the app uses is missing from it.
+function pictogramSprite(): Plugin {
+  let building = false
+  return {
+    name: 'plepic-pictogram-sprite',
+    configResolved: (config) => {
+      building = config.command === 'build'
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      async handler(html) {
+        const page = (await read(new URL('../training/index.html', stylesheetUrl).href)).toString()
+        const sprite = SPRITE.exec(page)?.[0]
+        if (!sprite) throw new Error(`no pictogram sprite in ${stylesheetUrl}`)
+        if (building) {
+          const data = await readFile(
+            new URL('./src/data/skill-trees.json', import.meta.url),
+            'utf8',
+          )
+          const used = [...data.matchAll(/"(?:levelIcon|icon)": "([a-z]+)"/g)].map((m) => m[1])
+          used.push('link', 'verified', 'medal')
+          for (const id of used) {
+            if (!sprite.includes(`id="i-${id}"`))
+              throw new Error(`pictogram i-${id} missing from ${stylesheetUrl}`)
+          }
+        }
+        return html.replace('<body>', () => `<body>\n    ${sprite}`)
+      },
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), inlineStylesheet()],
+  plugins: [react(), inlineStylesheet(), pictogramSprite()],
   build: {
     outDir: 'web',
   },

@@ -12,7 +12,7 @@ const mockLevel: Level = {
   level: 2,
   name: 'Review Every Edit',
   desc: 'AI generates code blocks or diffs.',
-  levelIcon: 'rate_review',
+  levelIcon: 'pencil',
   verification: 'Human reviews every diff.',
   obstacles: ['Review fatigue'],
   howToProgress: ['Set up YOLO mode'],

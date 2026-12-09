@@ -97,8 +97,9 @@
 .btnSignOut:hover {
   color: var(--text);
 }
-.btnShareIcon {
-  font-size: 1.15rem;
+.btnShare .btnShareIcon {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 /* "Sign in to save" as plepic.com's .btn-sm: ember (.btn-primary, dark text,

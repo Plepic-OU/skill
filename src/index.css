@@ -1,7 +1,5 @@
 /* App-only rules. Tokens, element defaults, header and footer come from plepic.com's stylesheet. */
 
-@import './fonts.css';
-
 /* The Book: a cream page, ink type, no texture. */
 :root {
   /* Opt out of automatic dark-mode inversion (e.g. Samsung Internet's
@@ -27,26 +25,6 @@ a:focus-visible {
 }
 aside + .footer {
   margin-top: 0;
-}
-
-/* ── Material Symbols helper ── */
-/* Google's icon stylesheet set these first, at class weight; :where keeps every component size winning. */
-:where(.material-symbols-rounded) {
-  font-size: 24px;
-  display: inline-block;
-  -webkit-font-feature-settings: 'liga';
-}
-.material-symbols-rounded {
-  font-family: 'Material Symbols Rounded';
-  font-weight: normal;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
 }
 
 /* ── Claim Celebration Effects (global — imperative DOM, not CSS Modules) ── */
