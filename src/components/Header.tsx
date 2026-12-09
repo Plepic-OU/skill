@@ -1,21 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { BOOKING_URL, MAIN_SITE, trainingUrl } from '../data/links'
-import styles from './Header.module.css'
 
-// The header and the lockup are ported from plepic.com's index.html, their source of truth.
+// The header and the lockup carry plepic.com's markup and class names; css/styles.css styles them.
 
 /** The Plepic lockup: wordmark, crystalline butterfly, tagline. Links to plepic.com. */
-export function Lockup({ className }: { className: string }) {
+export function Lockup({ className = '' }: { className?: string }) {
   return (
     <a
       href={`${MAIN_SITE}/`}
-      className={`${styles.logoLockup} ${className}`}
+      className={`logo-lockup ${className}`.trim()}
       aria-label="Plepic home"
     >
-      <span className={styles.logoWordmark}>Plepic</span>
+      <span className="logo-wordmark">Plepic</span>
       <svg
-        className={styles.logoButterfly}
+        className="logo-butterfly"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 300 280"
         width="30"
@@ -129,7 +128,7 @@ export function Lockup({ className }: { className: string }) {
         <circle cx="164" cy="41" r="3.5" fill="#00c638" />
         <circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" strokeWidth="0.8" />
       </svg>
-      <span className={styles.logoTagline}>
+      <span className="logo-tagline">
         <span>
           Curious <i>pl</i>ay.
         </span>{' '}
@@ -163,25 +162,22 @@ export default function Header() {
   }
 
   return (
-    <header className={styles.header}>
-      <div className={styles.headerInner}>
-        <Lockup className={styles.headerLockup} />
-        <p className={styles.runningHead} aria-hidden="true">
-          Skill Tree
+    <header className="header" id="header">
+      <div className="header-inner">
+        <Lockup />
+        <p className="running-head is-on" aria-hidden="true">
+          <span className="rh-title">Skill Tree</span>
         </p>
         <button
           ref={menuToggle}
-          className={styles.menuToggle}
+          className="menu-toggle"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? '✕' : '☰'}
         </button>
-        <nav
-          className={menuOpen ? `${styles.nav} ${styles.navActive}` : styles.nav}
-          onClick={closeMenuOnLink}
-        >
+        <nav className={menuOpen ? 'nav active' : 'nav'} onClick={closeMenuOnLink}>
           <a href={trainingUrl('header_nav')}>Training</a>
           <a href={`${MAIN_SITE}/#team`}>Team</a>
           <a href={`${MAIN_SITE}/jobs/`}>Jobs</a>
@@ -191,7 +187,7 @@ export default function Header() {
           <a href={`${MAIN_SITE}/et/`} lang="et" hrefLang="et">
             EST
           </a>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={styles.navCta}>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="nav-cta">
             Talk to Kaido
           </a>
         </nav>

@@ -33,8 +33,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <!-- Brand faces (Bitter / Hanken Grotesk / JetBrains Mono) and the Material
-         Symbols subset are self-hosted from /fonts, declared in src/fonts.css. -->
+    <!-- The build copies the brand faces named by plepic.com's stylesheet into /fonts
+         (vite.config.ts). The Material Symbols subset lives in public/fonts. -->
     <link rel="preload" href="/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
     <link
@@ -44,16 +44,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/Plepic-OU/public-web@1fbf2e0/design-system.css"
-      integrity="sha384-uNn3vHTOdeNdifUAvfJ8GiGrHAidL8a41gWFejGLBm1gqehYoK1tXp/IaRvixl3Z"
-      crossorigin="anonymous"
-    />
-    <!-- Element defaults come from the pinned file above; every token value
-         comes from plepic.com and overrides the pinned :root. The build
-         inlines both (vite.config.ts). -->
-    <link rel="stylesheet" href="https://plepic.com/css/tokens.css" />
+    <link rel="stylesheet" href="https://plepic.com/css/styles.css" />
   </head>
   <body>
     <div id="root"></div>

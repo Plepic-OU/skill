@@ -100,7 +100,7 @@
 .demoLabel {
   margin: 0 0 var(--space-sm);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -109,9 +109,10 @@
 
 .error {
   margin: var(--space-md) 0 0;
-  padding-left: 0.75rem;
-  border-left: 2px solid #991b1b;
-  color: #991b1b;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--error);
+  border-radius: var(--rounded-sm);
+  color: var(--error);
   font-size: 0.9rem;
   line-height: 1.45;
 }

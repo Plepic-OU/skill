@@ -38,7 +38,7 @@ export default function SignInModal({ open, onClose }: SignInModalProps) {
       if (code === 'auth/popup-closed-by-user') {
         // User closed popup — not an error
       } else if (code === 'auth/popup-blocked') {
-        setError('Popup blocked \u2014 please allow popups for this site.')
+        setError('Popup blocked: please allow popups for this site.')
       } else if (code === 'auth/account-exists-with-different-credential') {
         setError('An account already exists with this email. Try signing in with Google instead.')
       } else {

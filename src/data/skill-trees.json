@@ -13,13 +13,13 @@
           "levelIcon": "keyboard",
           "verification": "Human verifies inline as they type.",
           "obstacles": [
-            "Feels like 'just autocomplete' — hard to see it as the first step of a progression",
+            "Feels like 'just autocomplete': hard to see it as the first step of a progression",
             "Tab-accepting without reading creates subtle bugs early",
             "No mental model of what the AI is doing behind the scenes"
           ],
           "howToProgress": [
             "Start noticing when you accept suggestions without reading them",
-            "Try giving the AI a whole function to write via chat — observe the difference",
+            "Try giving the AI a whole function to write via chat: observe the difference",
             "Compare your output speed on a task with and without completions"
           ]
         },
@@ -30,13 +30,13 @@
           "levelIcon": "rate_review",
           "verification": "Human is the full verification layer. Every diff gets eyes.",
           "obstacles": [
-            "Review fatigue — rubber-stamping after the 20th diff",
+            "Review fatigue: rubber-stamping after the 20th diff",
             "Output looks plausible, so your brain registers 'good' before you've checked logic",
             "Trusting code that compiles but has subtle logic errors"
           ],
           "howToProgress": [
             "Set up YOLO mode, so agent can do it's thing, but be safe enough for your use case",
-            "Review 100 diffs manually — note where errors actually hide",
+            "Review 100 diffs manually: note where errors actually hide",
             "Experiment by trying to fix the bugs with AI",
             "Start categorizing: which types of prompts are always safe vs. need scrutiny"
           ]
@@ -55,7 +55,7 @@
           "howToProgress": [
             "Use git diff as your review surface instead of watching edits live",
             "Set up linting and formatting to catch mechanical issues automatically",
-            "Practice identifying the 'critical path' in a changeset — what matters most",
+            "Practice identifying the 'critical path' in a changeset: what matters most",
             "Start writing tests before delegating so you can verify the result"
           ]
         },
@@ -67,14 +67,14 @@
           "verification": "Automated code review, agentic verification loops, CI/test suites cover non-critical code. Human focuses on what matters.",
           "obstacles": [
             "Defining what's 'critical' vs. 'non-critical' is harder than it sounds",
-            "Automated review tooling isn't set up yet — you skip review instead of automating it",
+            "Automated review tooling isn't set up yet: you skip review instead of automating it",
             "False confidence in test coverage that doesn't actually catch agent-introduced bugs",
             "Agentic verification loops need their own validation"
           ],
           "howToProgress": [
             "Set up automated code review (agentic reviewers, linters, static analysis)",
             "Define explicit criteria: what always needs human eyes",
-            "Build agentic verification loops — AI reviews AI output",
+            "Build agentic verification loops: AI reviews AI output",
             "Measure: what percentage of bugs are caught by automation vs. human review",
             "Write tests before delegating tasks so the AI has success criteria"
           ]
@@ -82,7 +82,7 @@
         {
           "level": 5,
           "name": "Review the Result",
-          "desc": "You don't look at code. You review the outcome — does the feature work, does the test pass, does the deploy succeed.",
+          "desc": "You don't look at code. You review the outcome: does the feature work, does the test pass, does the deploy succeed.",
           "levelIcon": "verified",
           "verification": "Full CI/test pipeline, automated quality gates, staging environment validation. Code is a black box.",
           "obstacles": [
@@ -107,7 +107,7 @@
           "obstacles": [
             "Requires extremely mature testing, monitoring, and rollback infrastructure",
             "Novel failure modes that no automated check anticipates",
-            "Organizational trust — stakeholders uncomfortable with no human in the loop",
+            "Organizational trust: stakeholders uncomfortable with no human in the loop",
             "Regulatory requirements may mandate human review in some domains"
           ],
           "howToProgress": [
@@ -131,13 +131,13 @@
           "desc": "One agent, one task, one branch. You wait for it to finish before starting the next thing.",
           "levelIcon": "looks_one",
           "obstacles": [
-            "Waiting feels natural — hard to see idle time as waste",
-            "No concept of task independence — everything feels sequential",
+            "Waiting feels natural: hard to see idle time as waste",
+            "No concept of task independence: everything feels sequential",
             "The agent finishes fast enough that parallelism seems unnecessary"
           ],
           "howToProgress": [
             "While waiting for one agent, ask yourself: is there a second independent task I could start?",
-            "Time your idle wait across 10 sessions — that's your parallelism opportunity",
+            "Time your idle wait across 10 sessions: that's your parallelism opportunity",
             "Identify tasks in your backlog that don't touch the same files"
           ]
         },
@@ -165,7 +165,7 @@
           "levelIcon": "queue",
           "obstacles": [
             "Task specification must be precise enough for autonomous execution",
-            "Queue management overhead — stale tasks, priority inversion",
+            "Queue management overhead: stale tasks, priority inversion",
             "Orchestrator errors compound across the queue"
           ],
           "howToProgress": [
@@ -182,10 +182,10 @@
           "obstacles": [
             "AI task decomposition may miss dependencies or create wrong abstractions",
             "Reviewing proposed tasks requires understanding the full scope",
-            "Approval bottleneck — you become the queue's limiting factor"
+            "Approval bottleneck: you become the queue's limiting factor"
           ],
           "howToProgress": [
-            "Start with AI proposing task breakdowns for features you understand well — calibrate trust",
+            "Start with AI proposing task breakdowns for features you understand well: calibrate trust",
             "Build templates for common task decomposition patterns",
             "Define approval criteria: what makes a proposed breakdown good enough to execute",
             "Gradually expand to less familiar areas as you build confidence in the decomposition quality"
@@ -198,7 +198,7 @@
           "levelIcon": "hub",
           "obstacles": [
             "Wrong decomposition propagates errors across all spawned tasks",
-            "Cost explosion without governance — autonomous agents burn tokens freely",
+            "Cost explosion without governance: autonomous agents burn tokens freely",
             "Emergent behavior when many agents interact without human checkpoint",
             "Hard to debug: which decision in the chain caused the bad outcome"
           ],
@@ -206,23 +206,23 @@
             "Build robust monitoring and cost controls before enabling full autonomy",
             "Implement circuit breakers that pause orchestration on anomalies",
             "Start with narrow domains where autonomous decomposition is well-understood",
-            "Begin delegating the orchestration policy itself — let the system choose how many agents to spawn"
+            "Begin delegating the orchestration policy itself: let the system choose how many agents to spawn"
           ]
         },
         {
           "level": 6,
           "name": "Self-Organizing Swarm",
-          "desc": "The system decides the shape of the swarm. Agents spawn, coordinate, and retire other agents as goals demand — you set outcomes, not task graphs.",
+          "desc": "The system decides the shape of the swarm. Agents spawn, coordinate, and retire other agents as goals demand: you set outcomes, not task graphs.",
           "levelIcon": "hive",
           "obstacles": [
-            "Runaway scaling — swarms expand faster than budget or rate limits allow",
+            "Runaway scaling: swarms expand faster than budget or rate limits allow",
             "Coordination failures emerge from agent interactions no one scripted",
             "Goals drift subtly as the swarm reinterprets them across generations",
             "Post-hoc explainability: reconstructing why the swarm took a given path"
           ],
           "howToProgress": [
             "This is the frontier of parallel execution.",
-            "Invest in outcome-level observability — measure results, not agent activity",
+            "Invest in outcome-level observability: measure results, not agent activity",
             "Enforce hard budget and rate caps the swarm cannot override",
             "Keep a kill switch that collapses the swarm to a single-agent fallback",
             "Treat goal specifications as code: version them, test them, review them"
@@ -232,7 +232,7 @@
     },
     "skillUsage": {
       "name": "Skill Usage",
-      "description": "How sophisticated your AI tooling is — from using what's built in to creating self-improving tool chains.",
+      "description": "How sophisticated your AI tooling is: from using what's built in to creating self-improving tool chains.",
       "icon": "build",
       "color": "#137b30",
       "levels": [
@@ -258,20 +258,20 @@
           "desc": "You install and use third-party plugins, extensions, or skill packs that extend your AI's capabilities.",
           "levelIcon": "extension",
           "obstacles": [
-            "Evaluating quality — many plugins are poorly maintained",
+            "Evaluating quality: many plugins are poorly maintained",
             "Configuration overhead for each new tool",
             "Security concerns with third-party extensions accessing your code"
           ],
           "howToProgress": [
             "Install 3 well-regarded extensions and use them for a week",
             "Evaluate: which actually saved time vs. which were overhead",
-            "Start reading how existing skills are built — peek at the source"
+            "Start reading how existing skills are built: peek at the source"
           ]
         },
         {
           "level": 3,
           "name": "MCP Services",
-          "desc": "You connect AI to external services via MCP (Model Context Protocol) — databases, APIs, monitoring tools. The AI can query and act on real systems.",
+          "desc": "You connect AI to external services via MCP (Model Context Protocol): databases, APIs, monitoring tools. The AI can query and act on real systems.",
           "levelIcon": "cable",
           "obstacles": [
             "MCP setup and configuration can be fiddly",
@@ -297,7 +297,7 @@
           "howToProgress": [
             "Identify your most repeated AI workflow and codify it as a custom skill",
             "Write 3 skills and iterate based on daily use",
-            "Share a skill with a teammate — their feedback reveals your assumptions"
+            "Share a skill with a teammate: their feedback reveals your assumptions"
           ]
         },
         {
@@ -319,7 +319,7 @@
         {
           "level": 6,
           "name": "Self-Improving Loop",
-          "desc": "Skills improve themselves. AI evaluates skill effectiveness, identifies weaknesses, and generates improved versions — a recursive self-improvement cycle.",
+          "desc": "Skills improve themselves. AI evaluates skill effectiveness, identifies weaknesses, and generates improved versions: a recursive self-improvement cycle.",
           "levelIcon": "all_inclusive",
           "obstacles": [
             "Improvement loops can drift from the original intent",
@@ -339,7 +339,7 @@
   },
   "safety": {
     "name": "Stakes",
-    "description": "The consequence level of your environment. This is not a progression — it's where you operate. It determines how much verification infrastructure you need at each autonomy level.",
+    "description": "The consequence level of your environment. This is not a progression: it's where you operate. It determines how much verification infrastructure you need at each autonomy level.",
     "icon": "🛡️",
     "zones": {
       "sandbox": {
@@ -372,7 +372,7 @@
         "hint": "lives at stake",
         "color": "#0d5822",
         "activeText": "#ffffff",
-        "desc": "Life-safety domains — medical devices, autonomous vehicles, critical infrastructure. The highest stakes."
+        "desc": "Life-safety domains: medical devices, autonomous vehicles, critical infrastructure. The highest stakes."
       }
     }
   }

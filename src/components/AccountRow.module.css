@@ -108,6 +108,7 @@
 .btnOutline {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   font-family: var(--font-body);
   font-weight: 600;
@@ -178,7 +179,7 @@
   align-items: center;
   gap: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -202,14 +203,6 @@
 @keyframes badgeLeave {
   to {
     display: none;
-  }
-}
-
-/* plepic.com's touch target for .btn-sm. */
-@media (pointer: coarse), (max-width: 768px) {
-  .btnLogin,
-  .btnOutline {
-    min-height: 40px;
   }
 }
 

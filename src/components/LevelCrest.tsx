@@ -65,7 +65,7 @@ function renderProgress({
         aria-valuenow={xpIntoLevel}
         aria-label={`${xpIntoLevel} of ${xpForNextLevel} XP toward level ${unifiedLevel + 1}`}
       >
-        <div className={styles.barFill} style={{ width: `${barPercent}%` }} />
+        <div className={styles.barFill} style={{ transform: `scaleX(${barPercent / 100})` }} />
       </div>
     </div>
   )

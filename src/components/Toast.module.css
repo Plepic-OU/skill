@@ -29,7 +29,7 @@
 }
 
 .error {
-  color: #991b1b;
+  color: var(--error);
 }
 
 @keyframes slideUp {

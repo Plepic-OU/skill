@@ -34,7 +34,7 @@ When('I click the {string} action', async ({ page }, buttonText: string) => {
   // Wait for the header label to reflect the state change (claim -> "reached", unclaim -> "up next")
   const expectedState = buttonText === 'This is me' ? 'reached' : 'up next'
   await expect(
-    nodeCard(page, nodeName).getByRole('button', { name: new RegExp(`— ${expectedState}$`) }),
+    nodeCard(page, nodeName).getByRole('button', { name: new RegExp(`, ${expectedState}$`) }),
   ).toBeVisible({ timeout: 10000 })
 })
 
@@ -45,7 +45,7 @@ Then('the {string} node should be claimed', async ({ page }, name: string) => {
 Then('the {string} node should not be claimed', async ({ page }, name: string) => {
   // Asserted on the header so the step waits for the card instead of passing
   // vacuously while the tree is still rendering.
-  await expect(nodeHeader(page, name)).not.toHaveAccessibleName(/— reached$/)
+  await expect(nodeHeader(page, name)).not.toHaveAccessibleName(/, reached$/)
 })
 
 Then('the Autonomy progress chip should show {string}', async ({ page }, value: string) => {

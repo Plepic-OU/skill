@@ -19,7 +19,9 @@ const mockLevel: Level = {
 }
 
 function getSkillNodeButton() {
-  return screen.getByLabelText(/Level 2: Review Every Edit/)
+  return screen.getByRole('button', {
+    name: /^(Lv \d|You are here|Starting point)\s*Review Every Edit/,
+  })
 }
 
 describe('SkillNode', () => {
@@ -39,12 +41,9 @@ describe('SkillNode', () => {
     vi.clearAllMocks()
   })
 
-  it('renders with correct aria-label', () => {
+  it('names the button with its visible text, then the state', () => {
     render(<SkillNode {...defaultProps} />)
-    expect(getSkillNodeButton()).toHaveAttribute(
-      'aria-label',
-      'Level 2: Review Every Edit — up next',
-    )
+    expect(getSkillNodeButton()).toHaveAccessibleName(/^Lv 2\s*Review Every Edit\s*, up next$/)
   })
 
   it('shows "You are here" for highest claimed', () => {

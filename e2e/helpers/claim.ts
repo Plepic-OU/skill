@@ -11,22 +11,22 @@ export async function waitForQuestMap(page: Page) {
   await expect(questMap(page)).toBeVisible({ timeout: 10000 })
 }
 
+/** The visible label that starts every header button's name. */
+const HEADER_NAME = /^(Lv \d|Starting point|You are here)/
+
 /** A skill card, by its data-skill-name attribute. */
 export function nodeCard(page: Page, name: string) {
   return page.locator(`[data-skill-name="${name}"]`).first()
 }
 
-/** A card's header button: it carries aria-expanded and the "Level N: name — state" label. */
+/** A card's header button: it carries aria-expanded. Its name is the visible label, the level name, then ", state". */
 export function nodeHeader(page: Page, name: string) {
-  return nodeCard(page, name).getByRole('button', { name: /^Level \d+:/ })
+  return nodeCard(page, name).getByRole('button', { name: HEADER_NAME })
 }
 
 /** The first card's header button, whichever level it is. */
 export function firstNodeHeader(page: Page) {
-  return page
-    .locator('[data-skill-name]')
-    .first()
-    .getByRole('button', { name: /^Level \d+:/ })
+  return page.locator('[data-skill-name]').first().getByRole('button', { name: HEADER_NAME })
 }
 
 /** The card whose header button is expanded. */
@@ -39,7 +39,7 @@ export function expandedCard(page: Page) {
 
 /** Locate a skill node that has been claimed. Anchored: "not yet reached" must not match. */
 export function claimedNodeLocator(page: Page, name: string) {
-  return nodeCard(page, name).getByRole('button', { name: /— reached$/ })
+  return nodeCard(page, name).getByRole('button', { name: /, reached$/ })
 }
 
 export async function claimLevel(page: Page, name: string) {

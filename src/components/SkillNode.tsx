@@ -99,7 +99,6 @@ export default function SkillNode({
         className={styles.nodeTop}
         aria-expanded={isExpanded}
         aria-controls={detailId}
-        aria-label={`Level ${level.level}: ${level.name} — ${ariaState}`}
         onClick={handleHeaderClick}
       >
         <span className={styles.indicator} data-indicator ref={indicatorRef}>
@@ -110,6 +109,7 @@ export default function SkillNode({
         <span className={styles.nodeText}>
           <span className={styles.levelLabel}>{levelLabel}</span>
           <span className={styles.nodeName}>{level.name}</span>
+          <span className={styles.srOnly}>, {ariaState}</span>
         </span>
         <span className={styles.expandArrow} aria-hidden="true">
           &#x25BC;

@@ -1,4 +1,4 @@
-/* Global resets and body defaults. Design tokens come live from plepic.com/css/tokens.css. */
+/* App-only rules. Tokens, element defaults, header and footer come from plepic.com's stylesheet. */
 
 @import './fonts.css';
 
@@ -9,32 +9,6 @@
   color-scheme: light;
 }
 
-/* plepic.com's fluid root, so the shared header and footer scale with it: from
-   1101px wide type and elements enlarge with the window. Media queries still read 16px. */
-@media (min-width: 1101px) {
-  html {
-    font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem);
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-body);
-  line-height: 1.7;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
 /* Dark green, not vivid: SC 1.4.11 needs 3:1 against cream, and vivid measures 2.15:1. */
 :focus-visible,
 a:focus-visible {
@@ -42,26 +16,17 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ── Skip Link ── */
-.skip-link {
-  position: absolute;
-  top: -100px;
-  left: var(--pm);
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  background: var(--green-brand);
-  color: var(--surface);
-  padding: 0.75rem var(--space-md);
-  border-radius: var(--rounded-xs);
-  font-weight: 600;
-  font-size: 0.9rem;
-  z-index: 200;
-  text-decoration: none;
+/* The fixed plepic.com header takes no space in the flow. */
+#root {
+  padding-top: var(--header-height);
 }
-.skip-link:focus {
-  top: var(--space-sm);
-  color: var(--surface);
+
+/* The footer follows the page, or sits flush after the closing chapter's recessed ground. */
+.footer {
+  margin-top: 4.5rem;
+}
+aside + .footer {
+  margin-top: 0;
 }
 
 /* ── Material Symbols helper ── */
@@ -168,10 +133,6 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The CDN design-system stylesheet sets smooth scrolling on html. */
-  html {
-    scroll-behavior: auto;
-  }
   .claim-particle,
   .claim-ripple,
   .claim-flash {

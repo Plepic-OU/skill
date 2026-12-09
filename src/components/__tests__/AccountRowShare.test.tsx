@@ -21,7 +21,7 @@ describe('landing Share', () => {
       </MemoryRouter>,
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Copy result link' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Share result link' }))
 
     await waitFor(() => expect(screen.getByText('Link copied!')).toBeInTheDocument())
     expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/shared/2-1-3-normal`)
