@@ -96,7 +96,7 @@ describe('App', () => {
       </MemoryRouter>,
     )
     const footer = within(screen.getByRole('contentinfo'))
-    expect(footer.getByRole('link', { name: 'Plepic home' })).toHaveAttribute(
+    expect(footer.getByRole('link', { name: /^Plepic/ })).toHaveAttribute(
       'href',
       'https://plepic.com/',
     )

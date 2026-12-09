@@ -104,7 +104,7 @@
   margin: var(--space-sm) 0 0;
   max-width: 52rem;
   min-height: 1.5em;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--text-2);
 }
