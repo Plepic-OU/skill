@@ -10,9 +10,13 @@ Gamified web app where developers self-assess agentic coding skills via an RPG-s
 
 - **Frontend:** React + React Router v7 + Vite + TypeScript SPA, deployed to GitHub Pages from `web/`
 - **Backend:** Firebase (Auth with Google, Firestore for user data) — no custom API
-- **Styling:** Plepic design system, canonical at [css/styles.css](https://github.com/Plepic-OU/public-web/blob/main/css/styles.css) in `public-web`. Main color is green; orange used sparingly only, one per viewport.
-  - **Token values come from plepic.com, fetched at build time.** `index.html` links `https://plepic.com/css/tokens.css`, which public-web's deploy extracts from the `:root` block of `css/styles.css`. Never copy a token value into this repo; add or change it in public-web. Element defaults (body, headings, links, buttons) still come from `design-system.css` pinned at public-web commit `1fbf2e0` (2026-04-03), which loads first; that file no longer exists on public-web `main`, so the pin cannot be advanced. `pnpm dev` loads both links live. `pnpm build` fetches them, fails on an SRI mismatch for the pin, minifies them and inlines them as `<style>` (`vite.config.ts`), so they block no first paint. A token change on plepic.com reaches skill.plepic.com on the next deploy of this repo.
-  - **Fonts:** Bitter / Hanken Grotesk / JetBrains Mono are self-hosted in `public/fonts/` and declared in `src/fonts.css`; the font tokens come from `tokens.css`. The files are byte-identical copies of public-web's subsets. Do not reintroduce Zilla Slab or Plus Jakarta Sans. Material Symbols Rounded is a 6.5 KB subset, `public/fonts/material-symbols-rounded.woff2`, holding only the icons the app uses. A new icon name renders as its text until you fetch the subset again with the URL in `src/fonts.css`.
+- **Styling:** The Plepic design system. plepic.com owns it: `css/styles.css` in `public-web`. Main color is green; use orange once per viewport at most.
+  - **One stylesheet.** `index.html` links `https://plepic.com/css/styles.css`. It sets tokens, element defaults, the header and the footer. Never copy a value or rule from it into this repo. Change it in `public-web`.
+  - **Build.** `pnpm build` fetches the stylesheet, minifies it, and inlines it as `<style>`. It also stamps `<meta name="plepic-stylesheet" content="sha256-…">`. To build against another copy, set `PLEPIC_STYLESHEET` to an https, `http://localhost` or `file:` URL. `pnpm dev` loads the live link.
+  - **Stay current.** `pages.yml` runs hourly. It redeploys when the hash of the live stylesheet differs from the stamp on skill.plepic.com.
+  - **Header and footer** use plepic.com's markup and class names. The open phone menu is `nav.active`. Do not write CSS for them here.
+  - **Fonts:** The build copies the fonts the stylesheet names from plepic.com into `web/fonts/`. Do not add them to `public/`. Material Symbols Rounded is the only self-hosted font: a 6.5 KB subset, `public/fonts/material-symbols-rounded.woff2`, declared in `src/fonts.css`. A new icon name renders as its text until you fetch the subset again with the URL in `src/fonts.css`.
+  - **Design guard:** `pnpm test:design` builds, then tests `vite preview`. It checks the 12px text floor, 18 to 21px running text, overflow, axe, and that the header and footer match plepic.com. It runs in the `e2e-tests` job.
 - **Infra:** Terraform for Firebase provisioning; security rules (`firestore.rules`) deploy through Terraform (`google_firebaserules_ruleset` + `google_firebaserules_release`), run `terraform apply` from `infra/`; `firestore.indexes.json` is empty and not managed by Terraform. Before running Terraform: `export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)`
 - **Preview Environments:** Each PR gets a Cloud Run service (`preview-pr-{number}`) running SPA + Firebase emulators via nginx reverse proxy. See `docs/superpowers/specs/2026-04-16-preview-environments-design.md`
 - **Package manager:** pnpm (not npm)
@@ -29,6 +33,7 @@ pnpm test <file>      # run a single test file
 pnpm emulators        # start Firebase Auth + Firestore emulators (requires Java 21+)
 pnpm test:e2e         # run E2E tests (assumes emulators running)
 pnpm test:e2e:emulator # run E2E tests with auto-managed emulators
+pnpm test:design      # build, then check type size, overflow, axe and plepic.com parity on vite preview
 pnpm lint             # ESLint (includes sonarjs complexity/duplication rules)
 pnpm format           # Prettier
 pnpm typecheck        # tsc --noEmit
@@ -52,16 +57,16 @@ Pre-push hook runs unit tests only (`pnpm test:run`); CI runs the E2E tests.
 - `src/hooks/` — Custom hooks: useSkillState (shared claim/unclaim/animation/safety-zone logic), useSyncState, useAuthActions, useClaimAnimation, useActiveAxis, useDialog, useOwnerRedirect, usePageViewTracking, usePublicProfile
 - `src/components/` — React components: Header, Hero, SafetyZoneSelector, SafetyZoneBadge, StakesSelector, SkillTree, SkillTreeLayout, QuestPath, PathNav, SkillNode, LevelCrest, CelebrationEffect, FirstRunHint, SignInModal, ConfirmDialog, Toast, ShareButton, TrainingCTA
 - `src/analytics.ts` — Google Analytics 4 setup and page-view tracking
-- `src/fonts.css` — Self-hosted font-face declarations
-- `public/` — Static assets: favicons, og-image, `fonts/` (self-hosted woff2 subsets)
+- `src/fonts.css` — The Material Symbols font-face
+- `public/` — Static assets: favicons, og-image, `fonts/` (the Material Symbols subset)
 - `src/types/skill-tree.ts` — TypeScript interfaces for skill tree data and app state
 - `src/data/` — Data module (skill-trees.ts), state persistence (state.ts), auth helpers (auth.ts), Firestore sync (sync.ts), sharing (share.ts), profile (profile.ts), progression (progression.ts), links (links.ts), Firestore helpers (firestore-utils.ts)
 - `infra/` — Terraform config (google-beta provider, Firebase project + Firestore, GCS remote state, preview env infra)
 - `preview/` — Preview environment container (Dockerfile, nginx.conf, startup.sh, seed.mjs, firebase.json). Seeder uses firebase-admin with deterministic UIDs (`demo-alice`, `demo-bob`) so `/profile/demo-alice` is a stable preview link across deploys.
+- `design/` — Playwright design guard against the built app (`pnpm test:design`)
 - `e2e/` — Playwright + playwright-bdd E2E tests (Gherkin features + step definitions)
 - `e2e/helpers/emulator.ts` — Firebase emulator REST API helpers for E2E tests
 - `firestore.rules` — Firestore security rules (public read, owner-only write with schema validation)
-- `.impeccable.md` — Design context (brand personality, aesthetic direction, design principles)
 - `.claude/skills/` — Custom Claude Code skills (validate-design, brainstorming, impeccable design suite)
 - `.claude/settings.json` — Claude Code hooks (SessionStart for cloud dependency install)
 - `scripts/cloud-install.sh` — Cloud session dependency installer (pnpm + Playwright)
@@ -94,7 +99,7 @@ This project does not cut corners on E2E tests. All Playwright steps must follow
 
 - **Never use `waitForTimeout`** — always wait for a real condition (`toBeVisible`, `toHaveAttribute`, `toPass`)
 - **Never use `force: true`** on clicks — if Playwright can't click it, the test has a timing bug to fix
-- **Wait for state changes after actions** — after a claim click, wait for the card header's accessible name to end with the new state (e.g. `getByRole('button', { name: /— reached$/ })`; anchor it, because a plain "reached" substring also matches "not yet reached") with a generous timeout (10000ms)
+- **Wait for state changes after actions** — after a claim click, wait for the card header's accessible name to end with the new state (e.g. `getByRole('button', { name: /, reached$/ })`; anchor it, because a plain "reached" substring also matches "not yet reached") with a generous timeout (10000ms)
 - **Assert actionability before interacting** — use `expect(btn).toBeVisible()` before clicking buttons that may not be rendered yet
 - **Use `toPass()` with retry intervals** for polling external state (Firestore assertions) instead of fixed delays
 - **Use semantic selectors** — `getByRole`, `getByLabel`, `getByText`, aria attributes. No CSS class selectors

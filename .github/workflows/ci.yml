@@ -103,3 +103,5 @@ jobs:
         run: pnpm test:rules
       - name: E2E tests
         run: pnpm test:e2e:emulator
+      - name: Design guard
+        run: pnpm test:design

@@ -104,9 +104,10 @@
 }
 .barFill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   background: var(--green-dark);
-  transition: width 0.7s var(--ease-settle);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-settle);
 }
 
 .justReachedStamp,
@@ -183,7 +184,7 @@
 }
 .breakdownName {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.06em;

@@ -6,7 +6,6 @@ import { Lockup } from './components/Header'
 import Toast from './components/Toast'
 import { usePageViewTracking } from './hooks/usePageViewTracking'
 import { MAIN_SITE } from './data/links'
-import styles from './App.module.css'
 
 // Profiles need Firebase Auth and Firestore; the landing page needs neither.
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
@@ -32,15 +31,15 @@ export default function App() {
         <Route path="/shared/:code" element={<SharedResultPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {/* Ported from plepic.com's index.html footer, its source of truth, plus the repo's GitHub link. */}
-      <footer className={styles.footer}>
-        <div className={styles.container}>
-          <div className={styles.footerInner}>
-            <Lockup className={styles.footerLockup} />
-            <div className={styles.footerMeta}>
-              <div className={styles.footerLinks}>
+      {/* plepic.com's footer markup and class names, plus the repo's GitHub link. */}
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-inner">
+            <Lockup className="footer-lockup" />
+            <div className="footer-meta">
+              <div className="footer-links">
                 <a href={`${MAIN_SITE}/scopeful/`}>Scopeful</a>
-                <span className={styles.footerSep} aria-hidden="true"></span>
+                <span className="footer-sep" aria-hidden="true"></span>
                 <a
                   href="https://linkedin.com/in/kaidokoort/"
                   target="_blank"
@@ -102,7 +101,7 @@ export default function App() {
                   GitHub
                 </a>
               </div>
-              <p className={styles.footerLegal}>
+              <p className="footer-legal">
                 &copy; 2026{' '}
                 <strong>
                   Plepic <span lang="et">OÜ</span>
@@ -111,7 +110,7 @@ export default function App() {
                 11275881 &middot; VAT EE102813797 &middot;{' '}
                 <a href={`${MAIN_SITE}/privacy/`}>Privacy</a>
               </p>
-              <p className={styles.colophon}>Set in Bitter, Hanken Grotesk and JetBrains Mono.</p>
+              <p className="colophon">Set in Bitter, Hanken Grotesk and JetBrains Mono.</p>
             </div>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function ShareButton({ url }: ShareButtonProps) {
     <button
       className={styles.shareBtn}
       onClick={() => copyLink(url ?? window.location.href, 'profile_link')}
-      aria-label="Copy profile link"
+      aria-label="Share profile link"
     >
       <span className={`material-symbols-rounded ${styles.shareIcon}`} aria-hidden="true">
         share

@@ -148,13 +148,13 @@
     padding: calc(0.6rem - 1px) calc(0.4rem - 1px);
   }
   .btnHint {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 }
 @media (max-width: 359px) {
   .btn {
     padding: 0.6rem 0.3rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
   .btn[aria-checked='true'] {
     padding: calc(0.6rem - 1px) calc(0.3rem - 1px);

@@ -1,41 +1,65 @@
 /// <reference types="vitest/config" />
 import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { transform } from 'lightningcss'
 import react from '@vitejs/plugin-react'
 
-const REMOTE_STYLESHEET = /<link\s+rel="stylesheet"\s+href="(https:\/\/[^"]+)"([^>]*)\/>/g
+const STYLESHEET_LINK =
+  /<link\s+rel="stylesheet"\s+href="https:\/\/plepic\.com\/css\/styles\.css"\s*\/>/
+const FONT_URL = /url\(["']?\.\.\/fonts\/([^"')]+)["']?\)/g
 
-// The build fetches the cross-origin stylesheets index.html links and inlines them,
-// so the first paint waits on no other host. Dev keeps the live links.
-function inlineRemoteStylesheets(): Plugin {
+// public-web CI builds this app against a pull request's stylesheet through PLEPIC_STYLESHEET.
+const stylesheetUrl = process.env.PLEPIC_STYLESHEET ?? 'https://plepic.com/css/styles.css'
+
+async function read(url: string): Promise<Buffer> {
+  if (url.startsWith('file:')) return readFile(fileURLToPath(url))
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`)
+  return Buffer.from(await response.arrayBuffer())
+}
+
+// The build inlines plepic.com's stylesheet, so the first paint waits on no other host.
+// It also copies the fonts that stylesheet names into the output, and stamps the
+// stylesheet's hash into index.html so pages.yml can tell when plepic.com has changed.
+// Dev keeps the live link.
+function inlineStylesheet(): Plugin {
+  let css = ''
+  let hash = ''
   return {
-    name: 'inline-remote-stylesheets',
+    name: 'inline-plepic-stylesheet',
     apply: 'build',
+    async buildStart() {
+      const bytes = await read(stylesheetUrl)
+      hash = createHash('sha256').update(bytes).digest('hex')
+      const source = bytes.toString()
+      const fonts = [...source.matchAll(FONT_URL)].map(([, name]) => name)
+      for (const name of fonts) {
+        const font = await read(new URL(`../fonts/${name}`, stylesheetUrl).href)
+        this.emitFile({ type: 'asset', fileName: `fonts/${name}`, source: font })
+      }
+      const rewritten = source.replace(FONT_URL, 'url(/fonts/$1)')
+      css = transform({
+        filename: stylesheetUrl,
+        code: Buffer.from(rewritten),
+        minify: true,
+      }).code.toString()
+    },
     transformIndexHtml: {
       order: 'pre',
-      async handler(html) {
-        const links = [...html.matchAll(REMOTE_STYLESHEET)]
-        const styles = await Promise.all(
-          links.map(async ([, href, attributes]) => {
-            const response = await fetch(href)
-            if (!response.ok) throw new Error(`${href}: HTTP ${response.status}`)
-            const bytes = Buffer.from(await response.arrayBuffer())
-            const integrity = /integrity="([^"]+)"/.exec(attributes)?.[1]
-            const digest = `sha384-${createHash('sha384').update(bytes).digest('base64')}`
-            if (integrity && integrity !== digest) throw new Error(`${href}: integrity mismatch`)
-            const { code } = transform({ filename: href, code: bytes, minify: true })
-            return `<style>${code.toString()}</style>`
-          }),
-        )
-        return links.reduce((out, [link], i) => out.replace(link, styles[i]), html)
-      },
+      handler: (html) =>
+        html.replace(
+          STYLESHEET_LINK,
+          () =>
+            `<meta name="plepic-stylesheet" content="sha256-${hash}" />\n    <style>${css}</style>`,
+        ),
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), inlineRemoteStylesheets()],
+  plugins: [react(), inlineStylesheet()],
   build: {
     outDir: 'web',
   },
@@ -51,6 +75,7 @@ export default defineConfig({
       '**/node_modules/**',
       '.features-gen',
       'e2e',
+      'design',
       '.stryker-tmp',
       'preview',
       'firestore-tests',

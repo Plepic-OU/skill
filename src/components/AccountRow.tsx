@@ -131,7 +131,7 @@ interface LandingControlsProps {
 function LandingControls({ onSignIn, onShare, accent }: LandingControlsProps) {
   return (
     <>
-      <button className={styles.btnShare} onClick={onShare} aria-label="Copy result link">
+      <button className={styles.btnShare} onClick={onShare} aria-label="Share result link">
         <span className={`material-symbols-rounded ${styles.btnShareIcon}`} aria-hidden="true">
           share
         </span>
