@@ -58,7 +58,7 @@
 
 .pathSubtitle {
   margin: 0.4rem 0 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.45;
   color: var(--text-2);
   text-wrap: pretty;

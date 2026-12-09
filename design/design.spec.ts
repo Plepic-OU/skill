@@ -44,6 +44,32 @@ function measureText() {
   return sizes
 }
 
+// plepic.com's guard measures running text as the size carrying most characters of <main> paragraphs.
+// The app sets sentences in divs and list items too, so this counts the direct text of every shown
+// block outside the header, footer, buttons and headings.
+function measureRunningText() {
+  const chars = new Map<number, number>()
+  const px = (el: Element) =>
+    parseFloat(getComputedStyle(el).fontSize) *
+    (el as Element & { currentCSSZoom: number }).currentCSSZoom
+  for (const el of document.querySelectorAll('#root *')) {
+    if (
+      el.closest(
+        'header, footer, button, h1, h2, h3, h4, h5, h6, [hidden], [inert], .sr-only, .visually-hidden, [class*="srOnly"]',
+      )
+    )
+      continue
+    const rect = el.getBoundingClientRect()
+    if (rect.width <= 1 || rect.height <= 1) continue
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue
+    let own = 0
+    for (const n of el.childNodes)
+      if (n.nodeType === Node.TEXT_NODE) own += (n.textContent ?? '').trim().length
+    if (own) chars.set(px(el), (chars.get(px(el)) ?? 0) + own)
+  }
+  return [...chars].sort((a, b) => b[1] - a[1])[0][0]
+}
+
 async function expectNoSmallText(page: Page) {
   const small = (await page.evaluate(measureText)).filter((s) => s.px < FLOOR_PX - 0.05)
   expect(small.map((s) => `${s.px.toFixed(1)}px ${s.tag} "${s.text.slice(0, 30)}"`)).toEqual([])
@@ -88,14 +114,9 @@ for (const screen of SCREENS) {
     }
 
     if (screen.desktop) {
-      // The app's captions and level descriptions are set smaller on purpose, so body text stands for running text.
-      test('body text is 18 to 21px', async ({ page }) => {
-        await page.goto('/')
-        const px = await page.evaluate(
-          () =>
-            parseFloat(getComputedStyle(document.body).fontSize) *
-            (document.body as HTMLElement & { currentCSSZoom: number }).currentCSSZoom,
-        )
+      test('running text is 18 to 21px', async ({ page }) => {
+        await STATES['level open'](page)
+        const px = await page.evaluate(measureRunningText)
         expect(px).toBeGreaterThanOrEqual(18)
         expect(px).toBeLessThanOrEqual(21)
       })
@@ -115,9 +136,7 @@ test.describe('axe', () => {
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.setViewportSize(viewport)
         await open(page)
-        // plepic.com's lockup carries aria-label="Plepic home" over longer visible text (label-content-name-mismatch); the fix belongs in public-web.
         const { violations } = await new AxeBuilder({ page })
-          .exclude('.logo-lockup')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
           .analyze()
         const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')

@@ -7,11 +7,7 @@ import { BOOKING_URL, MAIN_SITE, trainingUrl } from '../data/links'
 /** The Plepic lockup: wordmark, crystalline butterfly, tagline. Links to plepic.com. */
 export function Lockup({ className = '' }: { className?: string }) {
   return (
-    <a
-      href={`${MAIN_SITE}/`}
-      className={`logo-lockup ${className}`.trim()}
-      aria-label="Plepic home"
-    >
+    <a href={`${MAIN_SITE}/`} className={`logo-lockup ${className}`.trim()}>
       <span className="logo-wordmark">Plepic</span>
       <svg
         className="logo-butterfly"

@@ -32,7 +32,7 @@ describe('shared header nav', () => {
 
   it('links back to plepic.com in the same tab', () => {
     renderHeader()
-    expect(screen.getByRole('link', { name: 'Plepic home' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Plepic/ })).toHaveAttribute(
       'href',
       'https://plepic.com/',
     )
@@ -116,7 +116,7 @@ describe('header in every state', () => {
     // jsdom applies the stylesheet, so the toggle counts as hidden at its default width.
     const links = within(banner).getAllByRole('link', { hidden: true })
     expect(links.map((a) => a.getAttribute('aria-label') ?? a.textContent)).toEqual([
-      'Plepic home',
+      'PlepicCurious play. Epic growth.',
       'Training',
       'Team',
       'Jobs',
