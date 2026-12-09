@@ -38,9 +38,9 @@
   margin: 0.4rem 0 0;
   max-width: 34rem;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: var(--fs-h4);
   line-height: 1.45;
-  color: var(--text-2);
+  color: var(--text);
   text-wrap: pretty;
 }
 
