@@ -15,7 +15,8 @@ Gamified web app where developers self-assess agentic coding skills via an RPG-s
   - **Build.** `pnpm build` fetches the stylesheet, minifies it, and inlines it as `<style>`. It also stamps `<meta name="plepic-stylesheet" content="sha256-…">`. To build against another copy, set `PLEPIC_STYLESHEET` to an https, `http://localhost` or `file:` URL. `pnpm dev` loads the live link.
   - **Stay current.** `pages.yml` runs hourly. It redeploys when the hash of the live stylesheet differs from the stamp on skill.plepic.com.
   - **Header and footer** use plepic.com's markup and class names. The open phone menu is `nav.active`. Do not write CSS for them here.
-  - **Fonts:** The build copies the fonts the stylesheet names from plepic.com into `web/fonts/`. Do not add them to `public/`. Material Symbols Rounded is the only self-hosted font: a 6.5 KB subset, `public/fonts/material-symbols-rounded.woff2`, declared in `src/fonts.css`. A new icon name renders as its text until you fetch the subset again with the URL in `src/fonts.css`.
+  - **Fonts:** The build copies the fonts the stylesheet names from plepic.com into `web/fonts/`. Do not add them to `public/`. The app self-hosts no font.
+  - **Icons:** The build injects the pictogram sprite from plepic.com's `training/index.html` (`vite.config.ts`). Draw a new pictogram in public-web first, then reference it as `<Pictogram name="id" />`.
   - **Design guard:** `pnpm test:design` builds, then tests `vite preview`. It checks the 12px text floor, 18 to 21px running text, overflow, axe, and that the header and footer match plepic.com. It runs in the `e2e-tests` job.
 - **Infra:** Terraform for Firebase provisioning; security rules (`firestore.rules`) deploy through Terraform (`google_firebaserules_ruleset` + `google_firebaserules_release`), run `terraform apply` from `infra/`; `firestore.indexes.json` is empty and not managed by Terraform. Before running Terraform: `export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)`
 - **Preview Environments:** Each PR gets a Cloud Run service (`preview-pr-{number}`) running SPA + Firebase emulators via nginx reverse proxy. See `docs/superpowers/specs/2026-04-16-preview-environments-design.md`
@@ -50,15 +51,15 @@ Pre-push hook runs unit tests only (`pnpm test:run`); CI runs the E2E tests.
 - `docs/` — Requirements, design specs, skill tree content
 - `docs/plans/` — Implementation plans (named `yyyy-mm-dd-<topic>.md`)
 - `docs/superpowers/specs/` — Design specifications and brainstorm plans
-- `src/data/skill-trees.json` — Static skill tree data (3 axes: autonomy, parallel execution, skill usage) with Material Symbols icons
+- `src/data/skill-trees.json` — Static skill tree data (3 axes: autonomy, parallel execution, skill usage) with pictogram ids as icons
 - `src/firebase.ts` — Firebase app and Auth init, emulator detection; `src/firestore.ts` — Firestore init. Import `src/data/auth.ts` only with `import()`: a static import puts Firebase Auth back into the landing bundle. The landing page renders before Firebase loads; the `plepic-skill-signed-in` localStorage flag makes a returning signed-in user wait for it instead (`src/contexts/AuthContext.tsx`)
 - `src/contexts/AuthContext.tsx` — Auth state context + `useAuth()` hook
 - `src/pages/` — Page components: LandingPage (unauthenticated), ProfilePage (owner/visitor), SharedResultPage
 - `src/hooks/` — Custom hooks: useSkillState (shared claim/unclaim/animation/safety-zone logic), useSyncState, useAuthActions, useClaimAnimation, useActiveAxis, useDialog, useOwnerRedirect, usePageViewTracking, usePublicProfile
 - `src/components/` — React components: Header, Hero, SafetyZoneSelector, SafetyZoneBadge, StakesSelector, SkillTree, SkillTreeLayout, QuestPath, PathNav, SkillNode, LevelCrest, CelebrationEffect, FirstRunHint, SignInModal, ConfirmDialog, Toast, ShareButton, TrainingCTA
 - `src/analytics.ts` — Google Analytics 4 setup and page-view tracking
-- `src/fonts.css` — The Material Symbols font-face
-- `public/` — Static assets: favicons, og-image, `fonts/` (the Material Symbols subset)
+- `src/components/Pictogram.tsx` — One icon from plepic.com's sprite
+- `public/` — Static assets: favicons, og-image
 - `src/types/skill-tree.ts` — TypeScript interfaces for skill tree data and app state
 - `src/data/` — Data module (skill-trees.ts), state persistence (state.ts), auth helpers (auth.ts), Firestore sync (sync.ts), sharing (share.ts), profile (profile.ts), progression (progression.ts), links (links.ts), Firestore helpers (firestore-utils.ts)
 - `infra/` — Terraform config (google-beta provider, Firebase project + Firestore, GCS remote state, preview env infra)

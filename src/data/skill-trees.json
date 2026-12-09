@@ -27,7 +27,7 @@
           "level": 2,
           "name": "Review Every Edit",
           "desc": "AI generates code blocks or diffs. You review and approve every single change before it lands.",
-          "levelIcon": "rate_review",
+          "levelIcon": "pencil",
           "verification": "Human is the full verification layer. Every diff gets eyes.",
           "obstacles": [
             "Review fatigue: rubber-stamping after the 20th diff",
@@ -45,7 +45,7 @@
           "level": 3,
           "name": "Review Per Session",
           "desc": "You let the AI work on a task without human approval, then review the full session output holistically. You use some sort of YOLO mode for that.",
-          "levelIcon": "checklist",
+          "levelIcon": "checks",
           "verification": "Human reviews holistically. Linter, formatter, and basic tests support the review.",
           "obstacles": [
             "Missing subtle errors buried in a larger changeset",
@@ -102,7 +102,7 @@
           "level": 6,
           "name": "Fully Automated",
           "desc": "No human review. Tasks flow in, code ships out. End-to-end automated verification, monitoring, and rollback handle quality.",
-          "levelIcon": "rocket_launch",
+          "levelIcon": "rocket",
           "verification": "End-to-end automated verification pipeline, production monitoring, automatic rollback on anomalies. Human intervention is the exception, not the rule.",
           "obstacles": [
             "Requires extremely mature testing, monitoring, and rollback infrastructure",
@@ -129,7 +129,7 @@
           "level": 1,
           "name": "Single Task",
           "desc": "One agent, one task, one branch. You wait for it to finish before starting the next thing.",
-          "levelIcon": "looks_one",
+          "levelIcon": "single",
           "obstacles": [
             "Waiting feels natural: hard to see idle time as waste",
             "No concept of task independence: everything feels sequential",
@@ -145,7 +145,7 @@
           "level": 2,
           "name": "Manual Parallel",
           "desc": "You run 2-5 agents in parallel on separate tasks. You launch them manually and track their progress yourself.",
-          "levelIcon": "splitscreen",
+          "levelIcon": "panes",
           "obstacles": [
             "Context switching between agents is cognitively expensive",
             "Parallel tasks that step on each other (same files, merge conflicts)",
@@ -178,7 +178,7 @@
           "level": 4,
           "name": "Directed Orchestration",
           "desc": "You give high-level direction. AI proposes a task breakdown, you review and approve it, then the orchestrator executes.",
-          "levelIcon": "account_tree",
+          "levelIcon": "diagram",
           "obstacles": [
             "AI task decomposition may miss dependencies or create wrong abstractions",
             "Reviewing proposed tasks requires understanding the full scope",
@@ -213,7 +213,7 @@
           "level": 6,
           "name": "Self-Organizing Swarm",
           "desc": "The system decides the shape of the swarm. Agents spawn, coordinate, and retire other agents as goals demand: you set outcomes, not task graphs.",
-          "levelIcon": "hive",
+          "levelIcon": "swarm",
           "obstacles": [
             "Runaway scaling: swarms expand faster than budget or rate limits allow",
             "Coordination failures emerge from agent interactions no one scripted",
@@ -240,7 +240,7 @@
           "level": 1,
           "name": "Built-in Only",
           "desc": "You use the AI tool's default capabilities. No custom configuration, no extensions, no plugins.",
-          "levelIcon": "inventory_2",
+          "levelIcon": "box",
           "obstacles": [
             "Don't know what extensions exist or why you'd want them",
             "Built-in capabilities feel sufficient for current tasks",
@@ -256,7 +256,7 @@
           "level": 2,
           "name": "Third-Party Skills",
           "desc": "You install and use third-party plugins, extensions, or skill packs that extend your AI's capabilities.",
-          "levelIcon": "extension",
+          "levelIcon": "puzzle",
           "obstacles": [
             "Evaluating quality: many plugins are poorly maintained",
             "Configuration overhead for each new tool",
@@ -272,7 +272,7 @@
           "level": 3,
           "name": "MCP Services",
           "desc": "You connect AI to external services via MCP (Model Context Protocol): databases, APIs, monitoring tools. The AI can query and act on real systems.",
-          "levelIcon": "cable",
+          "levelIcon": "plug",
           "obstacles": [
             "MCP setup and configuration can be fiddly",
             "Security implications of giving AI access to external systems",
@@ -288,7 +288,7 @@
           "level": 4,
           "name": "Create Skills Manually",
           "desc": "You write custom skills, commands, or workflows that extend your AI's capabilities for your specific needs.",
-          "levelIcon": "construction",
+          "levelIcon": "wrench",
           "obstacles": [
             "Learning the skill/extension authoring format",
             "Scoping: writing skills that are too broad or too narrow",
@@ -304,7 +304,7 @@
           "level": 5,
           "name": "Create Skills with AI",
           "desc": "You use AI to generate and iterate on custom skills. The AI helps build its own tooling.",
-          "levelIcon": "auto_fix_high",
+          "levelIcon": "wand",
           "obstacles": [
             "AI-generated skills may have subtle bugs in edge cases",
             "Prompt engineering for skill generation is its own skill",
@@ -320,7 +320,7 @@
           "level": 6,
           "name": "Self-Improving Loop",
           "desc": "Skills improve themselves. AI evaluates skill effectiveness, identifies weaknesses, and generates improved versions: a recursive self-improvement cycle.",
-          "levelIcon": "all_inclusive",
+          "levelIcon": "loop",
           "obstacles": [
             "Improvement loops can drift from the original intent",
             "Evaluating whether an 'improvement' is actually better requires clear metrics",
@@ -344,7 +344,7 @@
     "zones": {
       "sandbox": {
         "label": "Sandbox",
-        "icon": "potted_plant",
+        "icon": "sprout",
         "hint": "hobby projects",
         "color": "#c5f6d3",
         "activeText": "#1c1c1a",
@@ -352,7 +352,7 @@
       },
       "normal": {
         "label": "Normal",
-        "icon": "groups",
+        "icon": "group",
         "hint": "real users",
         "color": "#00c638",
         "activeText": "#1c1c1a",

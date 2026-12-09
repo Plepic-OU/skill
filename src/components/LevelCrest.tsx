@@ -3,6 +3,7 @@ import { computeProgression } from '../data/progression'
 import { skillTreeData } from '../data/skill-trees'
 import type { AxisId, SkillState } from '../types/skill-tree'
 import styles from './LevelCrest.module.css'
+import Pictogram from './Pictogram'
 
 const AXIS_IDS = Object.keys(skillTreeData.axes) as AxisId[]
 
@@ -31,15 +32,7 @@ function renderProgress({
   if (isMaxLevel) {
     return (
       <div className={styles.sealMark} aria-label="Max level reached">
-        <span className={styles.sealMarkText}>
-          <span className={styles.sealGlyph} aria-hidden="true">
-            auto_awesome
-          </span>
-          Fully realized
-          <span className={styles.sealGlyph} aria-hidden="true">
-            auto_awesome
-          </span>
-        </span>
+        <span className={styles.sealMarkText}>Fully realized</span>
       </div>
     )
   }
@@ -47,9 +40,7 @@ function renderProgress({
     return (
       <div className={styles.justReached} aria-label={`Level ${unifiedLevel} reached`}>
         <span className={styles.justReachedStamp}>
-          <span className={styles.justReachedIcon} aria-hidden="true">
-            check_circle
-          </span>
+          <Pictogram name="verified" className={styles.justReachedIcon} />
           Lv {unifiedLevel} reached
         </span>
       </div>
@@ -131,11 +122,7 @@ export default function LevelCrest({ state, visitor }: LevelCrestProps) {
         aria-label={visitor ? `Level ${unifiedLevel}` : undefined}
         aria-hidden={visitor ? undefined : true}
       >
-        {isMaxLevel && (
-          <span className={styles.sealIcon} aria-hidden="true">
-            workspace_premium
-          </span>
-        )}
+        {isMaxLevel && <Pictogram name="medal" className={styles.sealIcon} />}
         Lv <span className={styles.levelSealNumber}>{unifiedLevel}</span>
       </span>
 

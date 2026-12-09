@@ -1,6 +1,7 @@
 import { showToast } from './Toast'
 import { trackShare, type ShareMethod } from '../analytics'
 import styles from './ShareButton.module.css'
+import Pictogram from './Pictogram'
 
 export async function copyLink(url: string, method: ShareMethod): Promise<void> {
   try {
@@ -23,9 +24,7 @@ export default function ShareButton({ url }: ShareButtonProps) {
       onClick={() => copyLink(url ?? window.location.href, 'profile_link')}
       aria-label="Share profile link"
     >
-      <span className={`material-symbols-rounded ${styles.shareIcon}`} aria-hidden="true">
-        share
-      </span>
+      <Pictogram name="link" className={styles.shareIcon} />
       Share
     </button>
   )

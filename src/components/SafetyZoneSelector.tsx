@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { skillTreeData } from '../data/skill-trees'
 import type { SafetyZoneId } from '../types/skill-tree'
 import styles from './SafetyZoneSelector.module.css'
+import Pictogram from './Pictogram'
 
 const ZONE_IDS: SafetyZoneId[] = ['sandbox', 'normal', 'hardcore', 'impossible']
 
@@ -58,9 +59,7 @@ export default function SafetyZoneSelector({
               onKeyDown={(e) => handleKeyDown(e, index)}
               disabled={disabled}
             >
-              <span className={`material-symbols-rounded ${styles.btnIcon}`} aria-hidden="true">
-                {zone.icon}
-              </span>
+              <Pictogram name={zone.icon} className={styles.btnIcon} />
               <span className={styles.btnLabel}>{zone.label}</span>
               <span className={styles.btnHint}>{zone.hint}</span>
             </button>

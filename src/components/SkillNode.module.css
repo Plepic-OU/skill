@@ -66,8 +66,9 @@
   border: 1px solid var(--border);
   color: var(--text-3);
 }
-.indicator .material-symbols-rounded {
-  font-size: 1.15rem;
+.indicator .indicatorIcon {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .nodeText {

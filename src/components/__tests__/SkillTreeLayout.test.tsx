@@ -110,7 +110,7 @@ describe('SkillTreeLayout icons', () => {
         <SkillTreeLayout headerMode="landing" state={DEFAULT_STATE} onSafetyZone={vi.fn()} />
       </MemoryRouter>,
     )
-    const icons = container.querySelectorAll('.material-symbols-rounded')
+    const icons = container.querySelectorAll('svg.cpath-icon')
     expect(icons.length).toBeGreaterThan(0)
     icons.forEach((icon) => expect(icon.closest('[aria-hidden="true"]')).not.toBeNull())
   })

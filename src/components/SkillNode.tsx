@@ -2,6 +2,7 @@ import { useId, useRef } from 'react'
 import { useClaimAnimation } from '../hooks/useClaimAnimation'
 import type { AxisId, Level, NodeState } from '../types/skill-tree'
 import styles from './SkillNode.module.css'
+import Pictogram from './Pictogram'
 
 interface SkillNodeProps {
   level: Level
@@ -102,9 +103,7 @@ export default function SkillNode({
         onClick={handleHeaderClick}
       >
         <span className={styles.indicator} data-indicator ref={indicatorRef}>
-          <span className="material-symbols-rounded" aria-hidden="true">
-            {level.levelIcon}
-          </span>
+          <Pictogram name={level.levelIcon} className={styles.indicatorIcon} />
         </span>
         <span className={styles.nodeText}>
           <span className={styles.levelLabel}>{levelLabel}</span>

@@ -52,11 +52,8 @@
   font-variant-numeric: tabular-nums;
 }
 .sealIcon {
-  font-family: 'Material Symbols Rounded';
-  font-size: 1.1rem;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
+  width: 1.1rem;
+  height: 1.1rem;
   color: var(--green-dark);
 }
 
@@ -122,13 +119,9 @@
   text-transform: uppercase;
   color: var(--green-dark);
 }
-.justReachedIcon,
-.sealGlyph {
-  font-family: 'Material Symbols Rounded';
-  font-size: 1.1rem;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
+.justReachedIcon {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .stats {
