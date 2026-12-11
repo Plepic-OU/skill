@@ -80,10 +80,10 @@
   display: block;
   margin-bottom: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -114,7 +114,7 @@
 .expandArrow {
   flex-shrink: 0;
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--text-3);
   transition: transform var(--transition-smooth);
 }
@@ -200,9 +200,9 @@
 .sectionTitle {
   margin-bottom: var(--space-xs);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text);
 }
