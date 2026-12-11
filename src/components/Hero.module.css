@@ -43,9 +43,9 @@
   gap: 1rem;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-2);
 }
