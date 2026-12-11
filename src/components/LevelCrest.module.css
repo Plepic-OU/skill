@@ -33,9 +33,9 @@
   align-items: center;
   column-gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: normal;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -44,7 +44,7 @@
   flex-basis: 100%;
   margin-bottom: 0.9rem;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 0.5rem + 8vw, 7.7rem);
+  font-size: calc(1.5 * var(--chapter-h));
   line-height: 0.8;
   letter-spacing: -0.02em;
   text-transform: none;
@@ -113,9 +113,9 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--green-dark);
 }
@@ -148,10 +148,10 @@
   padding-bottom: 0.3rem;
   border-bottom: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: normal;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text);
 }
@@ -177,10 +177,10 @@
 }
 .breakdownName {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-2);
 }

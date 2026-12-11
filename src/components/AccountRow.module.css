@@ -158,7 +158,7 @@
   color: var(--surface);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 .displayName {
   font-family: var(--font-body);
@@ -180,9 +180,9 @@
   align-items: center;
   gap: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--green-dark);
   /* Once faded it leaves the row, so it no longer narrows the level badge beside it. */

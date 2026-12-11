@@ -23,7 +23,7 @@
 .mark {
   margin: 0 0.5em;
   font-style: normal;
-  font-size: 0.8em;
+  font-size: 0.875rem;
   color: var(--green-brand);
 }
 .mark:first-child {
