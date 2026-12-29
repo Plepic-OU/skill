@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { BOOKING_URL, MAIN_SITE, trainingUrl } from '../data/links'
+import { MAIN_SITE, trainingUrl } from '../data/links'
 
 // The header and the lockup carry plepic.com's markup and class names; css/styles.css styles them.
 
@@ -183,8 +183,8 @@ export default function Header() {
           <a href={`${MAIN_SITE}/et/`} lang="et" hrefLang="et">
             EST
           </a>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="nav-cta">
-            Talk to Kaido
+          <a href={`${MAIN_SITE}/#call`} className="nav-cta">
+            See if we fit
           </a>
         </nav>
       </div>

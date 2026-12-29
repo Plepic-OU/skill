@@ -27,7 +27,7 @@ describe('shared header nav', () => {
     const labels = within(nav)
       .getAllByRole('link')
       .map((a) => a.textContent)
-    expect(labels).toEqual(['Training', 'Team', 'Jobs', 'Skill Tree', 'EST', 'Talk to Kaido'])
+    expect(labels).toEqual(['Training', 'Team', 'Jobs', 'Skill Tree', 'EST', 'See if we fit'])
   })
 
   it('links back to plepic.com in the same tab', () => {
@@ -62,9 +62,12 @@ describe('shared header nav', () => {
     expect(link).toHaveAttribute('aria-current', 'page')
   })
 
-  it('opens the booking page in a new tab, as plepic.com does', () => {
+  it("leads to plepic.com's contact form", () => {
     renderHeader()
-    expect(screen.getByRole('link', { name: 'Talk to Kaido' })).toHaveAttribute('target', '_blank')
+    expect(screen.getByRole('link', { name: 'See if we fit' })).toHaveAttribute(
+      'href',
+      'https://plepic.com/#call',
+    )
   })
 })
 
@@ -122,7 +125,7 @@ describe('header in every state', () => {
       'Jobs',
       'Skill Tree',
       'EST',
-      'Talk to Kaido',
+      'See if we fit',
     ])
     expect(
       within(banner)
